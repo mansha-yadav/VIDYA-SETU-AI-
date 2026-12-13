@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siksha Sathi | Login</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --green: #174c43;
+      --green-dark: #103b34;
+      --cream: #f7f5ee;
+      --gold: #c9a86a;
+      --text: #263c36;
+      --muted: #77837d;
+      --border: #e1e5dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .visual-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 15% 15%, #3a7969 0, transparent 35%),
+        linear-gradient(145deg, #174c43, #102f2a);
+    }
+
+    .visual-panel::before,
+    .visual-panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .visual-panel::before {
+      width: 480px;
+      height: 480px;
+      right: -180px;
+      bottom: -110px;
+    }
+
+    .visual-panel::after {
+      width: 330px;
+      height: 330px;
+      right: -100px;
+      bottom: -35px;
+    }
+
+    .brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      color: var(--green);
+      background: #f2dfb7;
+      border-radius: 13px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .visual-content {
+      position: relative;
+      z-index: 1;
+      max-width: 510px;
+      padding: 45px 0;
+    }
+
+    .eyebrow {
+      color: #e4c88f;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .visual-content h1 {
+      margin: 20px 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 4vw, 62px);
+      line-height: 1.12;
+    }
+
+    .visual-content p {
+      max-width: 420px;
+      color: #d0e0d9;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      color: #f2f5ef;
+      font-size: 14px;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      color: #efd39a;
+      font-size: 18px;
+    }
+
+    .visual-footer {
+      position: relative;
+      z-index: 1;
+      color: #c5d6cf;
+      font-size: 12px;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px clamp(24px, 6vw, 90px);
+      background: #fffefa;
+    }
+
+    .mobile-brand {
+      display: none;
+      margin-bottom: 35px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .form-heading h2 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 3vw, 40px);
+      font-weight: 600;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .language-row {
+      margin: 24px 0;
+    }
+
+    .form-label {
+      margin-bottom: 8px;
+      color: #344b43;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+      min-height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: #fff;
+      font-size: 14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #6a9b8a;
+      box-shadow: 0 0 0 3px rgba(23,76,67,.09);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 5px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      background: #f0f2ec;
+    }
+
+    .auth-tab {
+      padding: 12px;
+      border: 0;
+      border-radius: 9px;
+      color: #68766f;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .auth-tab.active {
+      color: var(--green);
+      background: white;
+      box-shadow: 0 2px 8px rgba(20, 40, 30, .07);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-control {
+      padding-right: 72px;
+    }
+
+    .show-password {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      padding: 4px;
+      border: 0;
+      color: var(--green);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 17px 0 22px;
+      font-size: 12px;
+    }
+
+    .form-check-input:checked {
+      border-color: var(--green);
+      background-color: var(--green);
+    }
+
+    .form-check-label {
+      color: #66736d;
+    }
+
+    .text-link {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 49px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: var(--green);
+      font-weight: 600;
+      font-size: 14px;
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-btn:hover {
+      color: white;
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .terms-row {
+      margin: 17px 0 22px;
+      font-size: 12px;
+    }
+
+    #statusMessage {
+      min-height: 20px;
+      margin-top: 15px;
+      margin-bottom: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .bottom-note {
+      margin-top: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-panel {
+        display: none;
+      }
+
+      .form-panel {
+        min-height: 100vh;
+        padding: 32px 24px;
+      }
+
+      .mobile-brand {
+        display: block;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .form-panel {
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <section class="visual-panel">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <span>Sikhya Sathi</span>
+      </div>
+
+      <div class="visual-content">
+        <div class="eyebrow">Learning without barriers</div>
+        <h1 id="heroTitle">Your language.<br>Your future.</h1>
+
+        <p id="heroDescription">
+          A learning companion designed to make education more accessible,
+          inclusive and meaningful for every learner.
+        </p>
+
+      <div class="visual-footer">
+        © 2026 Siksha Sathi · Education for everyone
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="mobile-brand">✦ Sikhya Sathi</div>
+
+      <div class="form-heading">
+        <h2 id="pageTitle">Welcome back</h2>
+        <p id="pageSubtitle">Sign in to continue your learning journey.</p>
+      </div>
+
+      <div class="language-row">
+        <label for="languageSelect" class="form-label" id="languageLabel">
+          Choose your language
+        </label>
+
+        <select class="form-select" id="languageSelect">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="mr">मराठी (Marathi)</option>
+        </select>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="loginTab">
+          Log in
+        </button>
+
+        <button type="button" class="auth-tab" id="registerTab">
+          Create account
+        </button>
+      </div>
+
+      <form id="authForm">
+        <div class="mb-3 d-none" id="fullNameGroup">
+          <label class="form-label" for="fullName" id="nameLabel">
+            Full name
+          </label>
+
+          <input
+            class="form-control"
+            type="text"
+            id="fullName"
+            name="fullName"
+            autocomplete="name"
+            placeholder="Enter your full name"
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="email" id="emailLabel">
+            Email address
+          </label>
+
+          <input
+            class="form-control"
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="password" id="passwordLabel">
+            Password
+          </label>
+
+          <div class="password-wrap">
+            <input
+              class="form-control"
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              minlength="6"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="togglePassword"
+            >Show</button>
+          </div>
+        </div>
+
+        <div class="mb-3 d-none" id="confirmPasswordGroup">
+          <label class="form-label" for="confirmPassword" id="confirmLabel">
+            Confirm password
+          </label>
+
+          <div class="password-wrap">
+            <input
+              class="form-control"
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              autocomplete="new-password"
+              placeholder="Enter your password again"
+              minlength="6"
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="toggleConfirmPassword"
+            >Show</button>
+          </div>
+        </div>
+
+        <div class="options-row" id="loginOptions">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="rememberMe"
+            >
+
+            <label class="form-check-label" for="rememberMe" id="rememberLabel">
+              Remember me
+            </label>
+          </div>
+
+          <a href="#" class="text-link" id="forgotLink">
+            Forgot password?
+          </a>
+        </div>
+
+        <div class="terms-row d-none" id="termsGroup">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="agreeTerms"
+            >
+
+            <label class="form-check-label" for="agreeTerms" id="termsLabel">
+              I agree to the terms and conditions.
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitButton">
+          Log in
+        </button>
+
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="bottom-note" id="bottomNote">
+        By continuing, you are taking the next step in your learning journey.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Welcome back",
+        subtitle: "Sign in to continue your learning journey.",
+        login: "Log in",
+        register: "Create account",
+        name: "Full name",
+        namePlaceholder: "Enter your full name",
+        email: "Email address",
+        emailPlaceholder: "you@example.com",
+        password: "Password",
+        passwordPlaceholder: "Enter your password",
+        confirm: "Confirm password",
+        confirmPlaceholder: "Enter your password again",
+        remember: "Remember me",
+        forgot: "Forgot password?",
+        terms: "I agree to the terms and conditions.",
+        language: "Choose your language",
+        show: "Show",
+        hide: "Hide",
+        hero: "Your language.<br>Your future.",
+        description: "A learning companion designed to make education more accessible, inclusive and meaningful for every learner.",
+        feature1: "A more inclusive learning experience",
+        feature2: "Your learning journey in one place",
+        bottom: "By continuing, you are taking the next step in your learning journey.",
+        wait: "Please wait...",
+        mismatch: "Passwords do not match.",
+        agree: "Please agree to the terms and conditions.",
+        enterEmail: "Enter your email address first.",
+        reset: "If an account exists for this email, a password reset email has been sent.",
+        profileError: "Account created, but the profile could not be saved. Check Firestore rules.",
+        emailExists: "This email is already registered. Please log in.",
+        invalidEmail: "Please enter a valid email address.",
+        invalidCredential: "Incorrect email or password.",
+        weakPassword: "Please choose a stronger password (at least 6 characters).",
+        tooMany: "Too many attempts. Please try again later.",
+        network: "Network error. Check your internet connection.",
+        database: "Database access denied. Check Firestore rules.",
+        generic: "Something went wrong. Please try again."
+      },
+
+      hi: {
+        title: "वापसी पर स्वागत है",
+        subtitle: "अपनी पढ़ाई जारी रखने के लिए लॉग इन करें।",
+        login: "लॉग इन",
+        register: "खाता बनाएँ",
+        name: "पूरा नाम",
+        namePlaceholder: "अपना पूरा नाम लिखें",
+        email: "ईमेल पता",
+        emailPlaceholder: "you@example.com",
+        password: "पासवर्ड",
+        passwordPlaceholder: "अपना पासवर्ड लिखें",
+        confirm: "पासवर्ड की पुष्टि करें",
+        confirmPlaceholder: "पासवर्ड फिर से लिखें",
+        remember: "मुझे याद रखें",
+        forgot: "पासवर्ड भूल गए?",
+        terms: "मैं नियम और शर्तों से सहमत हूँ।",
+        language: "अपनी भाषा चुनें",
+        show: "दिखाएँ",
+        hide: "छिपाएँ",
+        hero: "आपकी भाषा।<br>आपका भविष्य।",
+        description: "हर विद्यार्थी के लिए सुलभ और समावेशी शिक्षा का साथी।",
+        feature1: "सबके लिए बेहतर शिक्षा",
+        feature2: "आपकी पढ़ाई एक ही जगह",
+        bottom: "अपनी पढ़ाई की यात्रा को आगे बढ़ाएँ।",
+        wait: "कृपया प्रतीक्षा करें...",
+        mismatch: "दोनों पासवर्ड मेल नहीं खाते।",
+        agree: "कृपया नियम और शर्तें स्वीकार करें।",
+        enterEmail: "पहले अपना ईमेल पता लिखें।",
+        reset: "यदि इस ईमेल से खाता मौजूद है, तो पासवर्ड रीसेट ईमेल भेज दिया गया है।",
+        profileError: "खाता बन गया, लेकिन प्रोफ़ाइल सेव नहीं हुई। Firestore नियम जाँचें।",
+        emailExists: "यह ईमेल पहले से पंजीकृत है। लॉग इन करें।",
+        invalidEmail: "कृपया सही ईमेल पता लिखें।",
+        invalidCredential: "ईमेल या पासवर्ड गलत है।",
+        weakPassword: "कम से कम 6 अक्षरों का मजबूत पासवर्ड चुनें।",
+        tooMany: "बहुत अधिक प्रयास हुए। बाद में फिर कोशिश करें।",
+        network: "नेटवर्क की समस्या। इंटरनेट जाँचें।",
+        database: "डेटाबेस अनुमति नहीं है। Firestore नियम जाँचें।",
+        generic: "कुछ गलत हुआ। फिर कोशिश करें।"
+      },
+
+      or: {
+        title: "ପୁଣି ସ୍ୱାଗତ",
+        subtitle: "ପାଠପଢ଼ା ଜାରି ରଖିବା ପାଇଁ ଲଗ୍ ଇନ୍ କରନ୍ତୁ।",
+        login: "ଲଗ୍ ଇନ୍",
+        register: "ଖାତା ଖୋଲନ୍ତୁ",
+        name: "ପୂରା ନାମ",
+        namePlaceholder: "ଆପଣଙ୍କ ପୂରା ନାମ ଲେଖନ୍ତୁ",
+        email: "ଇମେଲ୍ ଠିକଣା",
+        emailPlaceholder: "you@example.com",
+        password: "ପାସୱାର୍ଡ",
+        passwordPlaceholder: "ପାସୱାର୍ଡ ଲେଖନ୍ତୁ",
+        confirm: "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ",
+        confirmPlaceholder: "ପାସୱାର୍ଡ ପୁଣି ଲେଖନ୍ତୁ",
+        remember: "ମୋତେ ମନେ ରଖନ୍ତୁ",
+        forgot: "ପାସୱାର୍ଡ ଭୁଲିଗଲେ?",
+        terms: "ମୁଁ ନିୟମ ଓ ସର୍ତ୍ତାବଳୀରେ ରାଜି ଅଛି।",
+        language: "ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ",
+        show: "ଦେଖାନ୍ତୁ",
+        hide: "ଲୁଚାନ୍ତୁ",
+        hero: "ଆପଣଙ୍କ ଭାଷା।<br>ଆପଣଙ୍କ ଭବିଷ୍ୟତ।",
+        description: "ପ୍ରତ୍ୟେକ ଶିକ୍ଷାର୍ଥୀଙ୍କ ପାଇଁ ସହଜ ଓ ସମାବେଶୀ ଶିକ୍ଷାର ସାଥୀ।",
+        feature1: "ସମସ୍ତଙ୍କ ପାଇଁ ଉନ୍ନତ ଶିକ୍ଷା",
+        feature2: "ଆପଣଙ୍କ ପାଠପଢ଼ା ଗୋଟିଏ ସ୍ଥାନରେ",
+        bottom: "ଆପଣଙ୍କ ଶିକ୍ଷା ଯାତ୍ରାକୁ ଆଗକୁ ବଢ଼ାନ୍ତୁ।",
+        wait: "ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ...",
+        mismatch: "ଦୁଇଟି ପାସୱାର୍ଡ ମେଳ ଖାଉନାହିଁ।",
+        agree: "ଦୟାକରି ନିୟମ ଓ ସର୍ତ୍ତାବଳୀରେ ରାଜି ହୁଅନ୍ତୁ।",
+        enterEmail: "ପ୍ରଥମେ ଇମେଲ୍ ଠିକଣା ଲେଖନ୍ତୁ।",
+        reset: "ଏହି ଇମେଲ୍‌ରେ ଖାତା ଥିଲେ ପାସୱାର୍ଡ ପୁନଃସେଟ୍ ଇମେଲ୍ ପଠାଯାଇଛି।",
+        profileError: "ଖାତା ତିଆରି ହେଲା, କିନ୍ତୁ ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ହେଲା ନାହିଁ। Firestore ନିୟମ ଯାଞ୍ଚ କରନ୍ତୁ।",
+        emailExists: "ଏହି ଇମେଲ୍ ପୂର୍ବରୁ ପଞ୍ଜୀକୃତ। ଲଗ୍ ଇନ୍ କରନ୍ତୁ।",
+        invalidEmail: "ସଠିକ୍ ଇମେଲ୍ ଠିକଣା ଲେଖନ୍ତୁ।",
+        invalidCredential: "ଇମେଲ୍ କିମ୍ବା ପାସୱାର୍ଡ ଭୁଲ୍।",
+        weakPassword: "ଅତି କମରେ ୬ ଅକ୍ଷରର ପାସୱାର୍ଡ ବାଛନ୍ତୁ।",
+        tooMany: "ଅଧିକ ଚେଷ୍ଟା ହୋଇଛି। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+        network: "ନେଟୱର୍କ ସମସ୍ୟା। ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ।",
+        database: "ଡାଟାବେସ୍ ଅନୁମତି ନାହିଁ। Firestore ନିୟମ ଯାଞ୍ଚ କରନ୍ତୁ।",
+        generic: "କିଛି ଭୁଲ୍ ହୋଇଛି। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+      },
+
+      kxu: {
+        title: "Welcome back",
+        subtitle: "Sign in to continue your learning journey.",
+        login: "Log in",
+        register: "Create account",
+        name: "Full name",
+        namePlaceholder: "Enter your full name",
+        email: "Email address",
+        emailPlaceholder: "you@example.com",
+        password: "Password",
+        passwordPlaceholder: "Enter your password",
+        confirm: "Confirm password",
+        confirmPlaceholder: "Enter your password again",
+        remember: "Remember me",
+        forgot: "Forgot password?",
+        terms: "I agree to the terms and conditions.",
+        language: "Choose your language",
+        show: "Show",
+        hide: "Hide",
+        hero: "Your language.<br>Your future.",
+        description: "A learning companion designed to make education more accessible and inclusive.",
+        feature1: "A more inclusive learning experience",
+        feature2: "Your learning journey in one place",
+        bottom: "By continuing, you are taking the next step in your learning journey.",
+        wait: "Please wait...",
+        mismatch: "Passwords do not match.",
+        agree: "Please agree to the terms and conditions.",
+        enterEmail: "Enter your email address first.",
+        reset: "If an account exists for this email, a password reset email has been sent.",
+        profileError: "Account created, but the profile could not be saved. Check Firestore rules.",
+        emailExists: "This email is already registered. Please log in.",
+        invalidEmail: "Please enter a valid email address.",
+        invalidCredential: "Incorrect email or password.",
+        weakPassword: "Please choose a stronger password (at least 6 characters).",
+        tooMany: "Too many attempts. Please try again later.",
+        network: "Network error. Check your internet connection.",
+        database: "Database access denied. Check Firestore rules.",
+        generic: "Something went wrong. Please try again."
+      },
+
+      bn: {
+        title: "আবার স্বাগতম",
+        subtitle: "পড়াশোনা চালিয়ে যেতে লগ ইন করুন।",
+        login: "লগ ইন",
+        register: "অ্যাকাউন্ট তৈরি করুন",
+        name: "পুরো নাম",
+        namePlaceholder: "আপনার পুরো নাম লিখুন",
+        email: "ইমেল ঠিকানা",
+        emailPlaceholder: "you@example.com",
+        password: "পাসওয়ার্ড",
+        passwordPlaceholder: "পাসওয়ার্ড লিখুন",
+        confirm: "পাসওয়ার্ড নিশ্চিত করুন",
+        confirmPlaceholder: "পাসওয়ার্ড আবার লিখুন",
+        remember: "আমাকে মনে রাখুন",
+        forgot: "পাসওয়ার্ড ভুলে গেছেন?",
+        terms: "আমি শর্তাবলিতে সম্মত।",
+        language: "আপনার ভাষা বেছে নিন",
+        show: "দেখুন",
+        hide: "লুকান",
+        hero: "আপনার ভাষা।<br>আপনার ভবিষ্যৎ।",
+        description: "প্রত্যেক শিক্ষার্থীর জন্য সহজলভ্য ও অন্তর্ভুক্তিমূলক শিক্ষার সঙ্গী।",
+        feature1: "সবার জন্য আরও ভালো শিক্ষা",
+        feature2: "আপনার পড়াশোনা এক জায়গায়",
+        bottom: "আপনার শেখার যাত্রা এগিয়ে নিয়ে যান।",
+        wait: "অনুগ্রহ করে অপেক্ষা করুন...",
+        mismatch: "পাসওয়ার্ড দুটি মেলেনি।",
+        agree: "অনুগ্রহ করে শর্তাবলিতে সম্মত হন।",
+        enterEmail: "আগে আপনার ইমেল ঠিকানা লিখুন।",
+        reset: "এই ইমেলে অ্যাকাউন্ট থাকলে পাসওয়ার্ড রিসেট ইমেল পাঠানো হয়েছে।",
+        profileError: "অ্যাকাউন্ট তৈরি হয়েছে, কিন্তু প্রোফাইল সংরক্ষণ হয়নি। Firestore নিয়ম পরীক্ষা করুন।",
+        emailExists: "এই ইমেল আগে থেকেই নিবন্ধিত। লগ ইন করুন।",
+        invalidEmail: "সঠিক ইমেল ঠিকানা লিখুন।",
+        invalidCredential: "ইমেল বা পাসওয়ার্ড ভুল।",
+        weakPassword: "কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড বেছে নিন।",
+        tooMany: "অনেকবার চেষ্টা হয়েছে। পরে আবার চেষ্টা করুন।",
+        network: "নেটওয়ার্ক সমস্যা। ইন্টারনেট পরীক্ষা করুন।",
+        database: "ডেটাবেস অনুমতি নেই। Firestore নিয়ম পরীক্ষা করুন।",
+        generic: "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।"
+      },
+
+      ta: {
+        title: "மீண்டும் வரவேற்கிறோம்",
+        subtitle: "கற்றலைத் தொடர உள்நுழையவும்.",
+        login: "உள்நுழை",
+        register: "கணக்கை உருவாக்கு",
+        name: "முழுப் பெயர்",
+        namePlaceholder: "உங்கள் முழுப் பெயரை உள்ளிடவும்",
+        email: "மின்னஞ்சல் முகவரி",
+        emailPlaceholder: "you@example.com",
+        password: "கடவுச்சொல்",
+        passwordPlaceholder: "கடவுச்சொல்லை உள்ளிடவும்",
+        confirm: "கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+        confirmPlaceholder: "கடவுச்சொல்லை மீண்டும் உள்ளிடவும்",
+        remember: "என்னை நினைவில் கொள்",
+        forgot: "கடவுச்சொல் மறந்துவிட்டதா?",
+        terms: "விதிமுறைகளுக்கு ஒப்புக்கொள்கிறேன்.",
+        language: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+        show: "காட்டு",
+        hide: "மறை",
+        hero: "உங்கள் மொழி.<br>உங்கள் எதிர்காலம்.",
+        description: "ஒவ்வொரு மாணவருக்கும் எளிதான, அனைவரையும் உள்ளடக்கிய கல்வித் துணை.",
+        feature1: "அனைவருக்கும் சிறந்த கற்றல்",
+        feature2: "உங்கள் கற்றல் ஒரே இடத்தில்",
+        bottom: "உங்கள் கற்றல் பயணத்தைத் தொடருங்கள்.",
+        wait: "தயவுசெய்து காத்திருக்கவும்...",
+        mismatch: "கடவுச்சொற்கள் பொருந்தவில்லை.",
+        agree: "விதிமுறைகளுக்கு ஒப்புக்கொள்ளவும்.",
+        enterEmail: "முதலில் மின்னஞ்சலை உள்ளிடவும்.",
+        reset: "இந்த மின்னஞ்சலுக்கு கணக்கு இருந்தால், மீட்டமைப்பு மின்னஞ்சல் அனுப்பப்பட்டுள்ளது.",
+        profileError: "கணக்கு உருவாக்கப்பட்டது; சுயவிவரம் சேமிக்கப்படவில்லை. Firestore விதிகளைச் சரிபார்க்கவும்.",
+        emailExists: "இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.",
+        invalidEmail: "சரியான மின்னஞ்சலை உள்ளிடவும்.",
+        invalidCredential: "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.",
+        weakPassword: "குறைந்தது 6 எழுத்துகள் கொண்ட கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.",
+        tooMany: "பல முயற்சிகள். பின்னர் முயற்சிக்கவும்.",
+        network: "இணைய இணைப்பைச் சரிபார்க்கவும்.",
+        database: "தரவுத்தள அனுமதி மறுக்கப்பட்டது. Firestore விதிகளைச் சரிபார்க்கவும்.",
+        generic: "ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்."
+      },
+
+      te: {
+        title: "మళ్లీ స్వాగతం",
+        subtitle: "మీ అభ్యాసాన్ని కొనసాగించడానికి లాగిన్ అవ్వండి.",
+        login: "లాగిన్",
+        register: "ఖాతా సృష్టించండి",
+        name: "పూర్తి పేరు",
+        namePlaceholder: "మీ పూర్తి పేరు నమోదు చేయండి",
+        email: "ఇమెయిల్ చిరునామా",
+        emailPlaceholder: "you@example.com",
+        password: "పాస్‌వర్డ్",
+        passwordPlaceholder: "పాస్‌వర్డ్ నమోదు చేయండి",
+        confirm: "పాస్‌వర్డ్ నిర్ధారించండి",
+        confirmPlaceholder: "పాస్‌వర్డ్ మళ్లీ నమోదు చేయండి",
+        remember: "నన్ను గుర్తుంచుకోండి",
+        forgot: "పాస్‌వర్డ్ మర్చిపోయారా?",
+        terms: "నిబంధనలకు అంగీకరిస్తున్నాను.",
+        language: "మీ భాషను ఎంచుకోండి",
+        show: "చూపించు",
+        hide: "దాచు",
+        hero: "మీ భాష.<br>మీ భవిష్యత్తు.",
+        description: "ప్రతి విద్యార్థికి అందుబాటులో ఉండే సమగ్ర విద్యా సహచరుడు.",
+        feature1: "అందరికీ మెరుగైన అభ్యాసం",
+        feature2: "మీ అభ్యాసం ఒకే చోట",
+        bottom: "మీ అభ్యాస ప్రయాణాన్ని కొనసాగించండి.",
+        wait: "దయచేసి వేచి ఉండండి...",
+        mismatch: "పాస్‌వర్డ్‌లు సరిపోలలేదు.",
+        agree: "దయచేసి నిబంధనలకు అంగీకరించండి.",
+        enterEmail: "ముందుగా మీ ఇమెయిల్ నమోదు చేయండి.",
+        reset: "ఈ ఇమెయిల్‌కు ఖాతా ఉంటే పాస్‌వర్డ్ రీసెట్ ఇమెయిల్ పంపబడింది.",
+        profileError: "ఖాతా సృష్టించబడింది, కానీ ప్రొఫైల్ సేవ్ కాలేదు. Firestore నియమాలను తనిఖీ చేయండి.",
+        emailExists: "ఈ ఇమెయిల్ ఇప్పటికే నమోదైంది.",
+        invalidEmail: "సరైన ఇమెయిల్ నమోదు చేయండి.",
+        invalidCredential: "ఇమెయిల్ లేదా పాస్‌వర్డ్ తప్పు.",
+        weakPassword: "కనీసం 6 అక్షరాల పాస్‌వర్డ్ ఎంచుకోండి.",
+        tooMany: "చాలా ప్రయత్నాలు జరిగాయి. తర్వాత ప్రయత్నించండి.",
+        network: "ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి.",
+        database: "డేటాబేస్ అనుమతి నిరాకరించబడింది. Firestore నియమాలను తనిఖీ చేయండి.",
+        generic: "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి."
+      },
+
+      mr: {
+        title: "पुन्हा स्वागत आहे",
+        subtitle: "शिकणे सुरू ठेवण्यासाठी लॉग इन करा.",
+        login: "लॉग इन",
+        register: "खाते तयार करा",
+        name: "पूर्ण नाव",
+        namePlaceholder: "तुमचे पूर्ण नाव लिहा",
+        email: "ईमेल पत्ता",
+        emailPlaceholder: "you@example.com",
+        password: "पासवर्ड",
+        passwordPlaceholder: "पासवर्ड लिहा",
+        confirm: "पासवर्डची पुष्टी करा",
+        confirmPlaceholder: "पासवर्ड पुन्हा लिहा",
+        remember: "मला लक्षात ठेवा",
+        forgot: "पासवर्ड विसरलात?",
+        terms: "मी अटी व शर्ती मान्य करतो/करते.",
+        language: "तुमची भाषा निवडा",
+        show: "दाखवा",
+        hide: "लपवा",
+        hero: "तुमची भाषा.<br>तुमचे भविष्य.",
+        description: "प्रत्येक विद्यार्थ्यासाठी सुलभ आणि सर्वसमावेशक शिक्षणाचा साथीदार.",
+        feature1: "सर्वांसाठी उत्तम शिक्षण",
+        feature2: "तुमचे शिक्षण एकाच ठिकाणी",
+        bottom: "तुमचा शिकण्याचा प्रवास सुरू ठेवा.",
+        wait: "कृपया थांबा...",
+        mismatch: "दोन्ही पासवर्ड जुळत नाहीत.",
+        agree: "कृपया अटी व शर्ती मान्य करा.",
+        enterEmail: "प्रथम ईमेल पत्ता लिहा.",
+        reset: "या ईमेलवर खाते असल्यास पासवर्ड रीसेट ईमेल पाठवला आहे.",
+        profileError: "खाते तयार झाले, पण प्रोफाइल जतन झाले नाही. Firestore नियम तपासा.",
+        emailExists: "हा ईमेल आधीच नोंदणीकृत आहे.",
+        invalidEmail: "योग्य ईमेल पत्ता लिहा.",
+        invalidCredential: "ईमेल किंवा पासवर्ड चुकीचा आहे.",
+        weakPassword: "किमान ६ अक्षरांचा पासवर्ड निवडा.",
+        tooMany: "खूप प्रयत्न झाले. नंतर पुन्हा प्रयत्न करा.",
+        network: "इंटरनेट कनेक्शन तपासा.",
+        database: "डेटाबेसची परवानगी नाकारली. Firestore नियम तपासा.",
+        generic: "काहीतरी चुकले. पुन्हा प्रयत्न करा."
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let currentLanguage = "en";
+
+    function t(key) {
+      return (translations[currentLanguage] || translations.en)[key]
+        || translations.en[key]
+        || key;
+    }
+
+    function showMessage(text, isError = true) {
+      $("statusMessage").textContent = text;
+      $("statusMessage").style.color = isError ? "#b42318" : "#174c43";
+    }
+
+    function setMode(registerMode) {
+      $("loginTab").classList.toggle("active", !registerMode);
+      $("registerTab").classList.toggle("active", registerMode);
+
+      $("fullNameGroup").classList.toggle("d-none", !registerMode);
+      $("confirmPasswordGroup").classList.toggle("d-none", !registerMode);
+      $("termsGroup").classList.toggle("d-none", !registerMode);
+      $("loginOptions").classList.toggle("d-none", registerMode);
+
+      $("fullName").required = registerMode;
+      $("confirmPassword").required = registerMode;
+      $("agreeTerms").required = registerMode;
+
+      $("password").autocomplete = registerMode ? "new-password" : "current-password";
+
+      $("pageTitle").textContent = registerMode ? t("register") : t("title");
+      $("pageSubtitle").textContent = registerMode
+        ? t("name") + " · " + t("email")
+        : t("subtitle");
+
+      $("submitButton").textContent = registerMode ? t("register") : t("login");
+
+      showMessage("");
+    }
+
+    function applyLanguage(language) {
+      currentLanguage = translations[language] ? language : "en";
+      $("languageSelect").value = currentLanguage;
+
+      document.documentElement.lang = currentLanguage === "kxu" ? "en" : currentLanguage;
+
+      $("pageTitle").textContent =
+        $("registerTab").classList.contains("active") ? t("register") : t("title");
+
+      $("pageSubtitle").textContent =
+        $("registerTab").classList.contains("active")
+          ? t("name") + " · " + t("email")
+          : t("subtitle");
+
+      $("loginTab").textContent = t("login");
+      $("registerTab").textContent = t("register");
+
+      $("nameLabel").textContent = t("name");
+      $("fullName").placeholder = t("namePlaceholder");
+
+      $("emailLabel").textContent = t("email");
+      $("email").placeholder = t("emailPlaceholder");
+
+      $("passwordLabel").textContent = t("password");
+      $("password").placeholder = t("passwordPlaceholder");
+
+      $("confirmLabel").textContent = t("confirm");
+      $("confirmPassword").placeholder = t("confirmPlaceholder");
+
+      $("rememberLabel").textContent = t("remember");
+      $("forgotLink").textContent = t("forgot");
+      $("termsLabel").textContent = t("terms");
+      $("languageLabel").textContent = t("language");
+
+      $("togglePassword").textContent = $("password").type === "password" ? t("show") : t("hide");
+      $("toggleConfirmPassword").textContent = $("confirmPassword").type === "password" ? t("show") : t("hide");
+
+      $("heroTitle").innerHTML = t("hero");
+      $("heroDescription").textContent = t("description");
+      $("featureOne").textContent = t("feature1");
+      $("featureTwo").textContent = t("feature2");
+      $("bottomNote").textContent = t("bottom");
+
+      $("submitButton").textContent =
+        $("registerTab").classList.contains("active") ? t("register") : t("login");
+
+      localStorage.setItem("nextechLanguage", currentLanguage);
+    }
+
+    $("loginTab").addEventListener("click", () => setMode(false));
+    $("registerTab").addEventListener("click", () => setMode(true));
+
+    $("languageSelect").addEventListener("change", (event) => {
+      applyLanguage(event.target.value);
+    });
+
+    function toggleVisibility(inputId, buttonId) {
+      const input = $(inputId);
+      input.type = input.type === "password" ? "text" : "password";
+      $(buttonId).textContent = input.type === "password" ? t("show") : t("hide");
+    }
+
+    $("togglePassword").addEventListener("click", () => {
+      toggleVisibility("password", "togglePassword");
+    });
+
+    $("toggleConfirmPassword").addEventListener("click", () => {
+      toggleVisibility("confirmPassword", "toggleConfirmPassword");
+    });
+
+    // Restore the language selected on the previous page.
+    const params = new URLSearchParams(window.location.search);
+    const requestedLanguage =
+      params.get("lang") || localStorage.getItem("nextechLanguage") || "en";
+
+    applyLanguage(requestedLanguage);
+    setMode(params.get("mode") === "register");
+
+    // Firebase authentication and database.
+  </script>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence
+    } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+    import {
+      doc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    function message(text, isError = true) {
+      $("statusMessage").textContent = text;
+      $("statusMessage").style.color = isError ? "#b42318" : "#174c43";
+    }
+
+    function getText(key) {
+      const language = localStorage.getItem("nextechLanguage") || "en";
+
+      const fallback = {
+        mismatch: "Passwords do not match.",
+        agree: "Please agree to the terms and conditions.",
+        enterEmail: "Enter your email address first.",
+        wait: "Please wait...",
+        profileError: "Account created, but profile saving failed. Check Firestore rules.",
+        emailExists: "This email is already registered. Please log in.",
+        invalidEmail: "Please enter a valid email address.",
+        invalidCredential: "Incorrect email or password.",
+        weakPassword: "Please choose a stronger password (at least 6 characters).",
+        tooMany: "Too many attempts. Please try again later.",
+        network: "Network error. Check your internet connection.",
+        database: "Database access denied. Check Firestore rules.",
+        generic: "Something went wrong. Please try again.",
+        reset: "If an account exists for this email, a password reset email has been sent."
+      };
+
+      const hindi = {
+        mismatch: "दोनों पासवर्ड मेल नहीं खाते।",
+        agree: "कृपया नियम और शर्तें स्वीकार करें।",
+        enterEmail: "पहले अपना ईमेल पता लिखें।",
+        wait: "कृपया प्रतीक्षा करें...",
+        profileError: "खाता बन गया, लेकिन प्रोफ़ाइल सेव नहीं हुई। Firestore नियम जाँचें।",
+        emailExists: "यह ईमेल पहले से पंजीकृत है। लॉग इन करें।",
+        invalidEmail: "कृपया सही ईमेल पता लिखें।",
+        invalidCredential: "ईमेल या पासवर्ड गलत है।",
+        weakPassword: "कम से कम 6 अक्षरों का मजबूत पासवर्ड चुनें।",
+        tooMany: "बहुत अधिक प्रयास हुए। बाद में फिर कोशिश करें।",
+        network: "नेटवर्क की समस्या। इंटरनेट जाँचें।",
+        database: "डेटाबेस अनुमति नहीं है। Firestore नियम जाँचें।",
+        generic: "कुछ गलत हुआ। फिर कोशिश करें।",
+        reset: "यदि इस ईमेल से खाता मौजूद है, तो पासवर्ड रीसेट ईमेल भेज दिया गया है।"
+      };
+
+      return language === "hi" ? (hindi[key] || fallback[key]) : fallback[key];
+    }
+
+    function friendlyError(error) {
+      const code = error.code || "";
+
+      const messages = {
+        "auth/email-already-in-use": getText("emailExists"),
+        "auth/invalid-email": getText("invalidEmail"),
+        "auth/invalid-credential": getText("invalidCredential"),
+        "auth/user-not-found": getText("invalidCredential"),
+        "auth/wrong-password": getText("invalidCredential"),
+        "auth/weak-password": getText("weakPassword"),
+        "auth/too-many-requests": getText("tooMany"),
+        "auth/network-request-failed": getText("network"),
+        "permission-denied": getText("database"),
+        "unavailable": getText("network")
+      };
+
+      return messages[code] || getText("generic");
+    }
+
+    $("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const isRegister =
+        $("registerTab").classList.contains("active");
+
+      const fullName = $("fullName").value.trim();
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      const confirmPassword = $("confirmPassword").value;
+      const remember = $("rememberMe").checked;
+      const language = localStorage.getItem("nextechLanguage") || "en";
+
+      if (isRegister && password !== confirmPassword) {
+        message(getText("mismatch"));
+        $("confirmPassword").focus();
+        return;
+      }
+
+      if (isRegister && !$("agreeTerms").checked) {
+        message(getText("agree"));
+        return;
+      }
+
+      const button = $("submitButton");
+      button.disabled = true;
+      message(getText("wait"), false);
+
+      try {
+        await setPersistence(
+          auth,
+          remember ? browserLocalPersistence : browserSessionPersistence
+        );
+
+        if (isRegister) {
+          const credential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+
+          try {
+            await setDoc(doc(db, "profiles", credential.user.uid), {
+              uid: credential.user.uid,
+              fullName: fullName,
+              email: email,
+              preferredLanguage: language,
+              createdAt: serverTimestamp()
+            });
+          } catch (dbError) {
+            console.error("Profile save failed:", dbError);
+            message(getText("profileError"));
+            return;
+          }
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+
+        window.location.href =
+          "dashboard.html?lang=" + encodeURIComponent(language);
+
+      } catch (error) {
+        console.error("Authentication error:", error);
+        message(friendlyError(error));
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("forgotLink").addEventListener("click", async (event) => {
+      event.preventDefault();
+
+      const email = $("email").value.trim();
+
+      if (!email) {
+        message(getText("enterEmail"));
+        $("email").focus();
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        message(getText("reset"), false);
+      } catch (error) {
+        console.error("Password reset error:", error);
+        message(friendlyError(error));
+      }
+    });</script>
+    <script type="module" src="auth.js"></script>
+  
+</body>
+</html>

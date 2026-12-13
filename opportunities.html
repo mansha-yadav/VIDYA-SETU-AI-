@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siksha Sathi | Opportunities</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #174c3c;
+      --dark-green: #10382c;
+      --cream: #f8f6ef;
+      --gold: #c6a45b;
+      --text: #27372f;
+      --muted: #718078;
+      --pale-green: #e8f0e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .navbar {
+      background: var(--green);
+      padding: 14px 0;
+      box-shadow: 0 4px 16px #00000010;
+    }
+
+    .navbar-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: white !important;
+    }
+
+    .brand-dot { color: var(--gold); }
+
+    .navbar .nav-link {
+      color: #ffffffd9;
+      font-size: 14px;
+      margin-left: 13px;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active { color: white; }
+
+    .hero {
+      margin-top: 30px;
+      padding: 38px;
+      border-radius: 20px;
+      background: var(--green);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      right: 40px;
+      top: 5px;
+      font-size: 130px;
+      color: #ffffff12;
+    }
+
+    .eyebrow {
+      color: #e7d39e;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 5vw, 44px);
+      margin: 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      color: #e4eee7;
+      max-width: 620px;
+      line-height: 1.8;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      border: 1px solid #ffffff35;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 20px;
+      display: inline-block;
+      font-size: 12px;
+      color: #f4f2e8;
+    }
+
+    .section-title {
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .search-panel {
+      background: white;
+      padding: 22px;
+      border: 1px solid #e7e8df;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px #173d2c08;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #43554a;
+    }
+
+    .form-control, .form-select {
+      border: 1px solid #dfe4dc;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px #174c3c15;
+    }
+
+    .category-btn {
+      background: white;
+      border: 1px solid #dfe4dc;
+      color: var(--green);
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .category-btn:hover, .category-btn.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .opportunity-card {
+      height: 100%;
+      background: white;
+      border: 1px solid #e7e8df;
+      border-radius: 16px;
+      padding: 23px;
+      box-shadow: 0 7px 24px #173d2c08;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px #173d2c12;
+    }
+
+    .opportunity-icon {
+      width: 47px;
+      height: 47px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      background: var(--pale-green);
+      color: var(--green);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .type-tag {
+      display: inline-block;
+      background: #f2f0e6;
+      color: #66552c;
+      padding: 5px 10px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .official-tag {
+      font-size: 10px;
+      color: #287347;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .opportunity-card h3 {
+      color: var(--green);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .opportunity-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .meta {
+      border-top: 1px solid #eef0e9;
+      padding-top: 13px;
+      margin-top: auto;
+      margin-bottom: 16px;
+      color: #526258;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .btn-apply {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .btn-apply:hover {
+      background: var(--dark-green);
+      color: white;
+    }
+
+    .btn-secondary-link {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-secondary-link:hover { text-decoration: underline; }
+
+    .notice {
+      background: #fff8e8;
+      border: 1px solid #ead9ae;
+      color: #68562b;
+      padding: 15px 17px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .portal-card {
+      background: white;
+      border: 1px solid #e7e8df;
+      padding: 21px;
+      border-radius: 15px;
+      height: 100%;
+    }
+
+    .portal-card h3 {
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .portal-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .portal-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .results-line {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    #emptyState {
+      display: none;
+      text-align: center;
+      padding: 45px 15px;
+      background: white;
+      border-radius: 15px;
+      border: 1px solid #e7e8df;
+    }
+
+    #emptyState h3 {
+      font-size: 20px;
+      color: var(--green);
+    }
+
+    footer {
+      background: var(--dark-green);
+      color: #e8eee9;
+      padding: 23px 12px;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 45px;
+    }
+
+    @media (max-width: 767px) {
+      .hero { padding: 27px 22px; }
+      .search-panel { padding: 17px; }
+      .navbar .nav-link { margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="dashboard.html">
+        Siksha Sathi<span class="brand-dot">.</span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" id="dashboardLink" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">My Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="opportunities.html">Opportunities</a>
+          </li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label for="languageSelect" class="visually-hidden">Language</label>
+            <select id="languageSelect" class="form-select form-select-sm">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="or">ଓଡ଼ିଆ</option>
+              <option value="bn">বাংলা</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="mr">मराठी</option>
+            </select>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container pb-4">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">Your future starts here</div>
+      <h1 data-i18n="heroTitle">Discover Opportunities.<br>Build Your Future.</h1>
+      <p data-i18n="heroText">
+        Find scholarships, internships, free skill courses and career resources
+        from official portals — all in one place.
+      </p>
+      <div class="hero-stat">
+        <span data-i18n="trustedText">Official resources • Student focused • Free to explore</span>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section class="mt-5">
+      <h2 class="section-title" data-i18n="findTitle">Find your opportunity</h2>
+      <p class="section-subtitle" data-i18n="findSubtitle">
+        Search by name or keyword, then filter by the opportunity type.
+      </p>
+
+      <div class="search-panel">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-7">
+            <label class="form-label" for="searchInput" data-i18n="searchLabel">Search opportunities</label>
+            <input id="searchInput" class="form-control"
+              type="search" placeholder="Try scholarship, internship, AI..."
+              data-i18n-placeholder="searchPlaceholder">
+          </div>
+
+          <div class="col-lg-5">
+            <label class="form-label" for="categorySelect" data-i18n="filterLabel">Filter by category</label>
+            <select id="categorySelect" class="form-select">
+              <option value="all" data-i18n="allCategories">All categories</option>
+              <option value="scholarship" data-i18n="scholarships">Scholarships</option>
+              <option value="internship" data-i18n="internships">Internships</option>
+              <option value="course" data-i18n="courses">Free courses</option>
+              <option value="job" data-i18n="jobs">Jobs & careers</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4" id="categoryButtons">
+          <button class="category-btn active" data-filter="all" data-i18n="all">All</button>
+          <button class="category-btn" data-filter="scholarship" data-i18n="scholarships">Scholarships</button>
+          <button class="category-btn" data-filter="internship" data-i18n="internships">Internships</button>
+          <button class="category-btn" data-filter="course" data-i18n="courses">Free courses</button>
+          <button class="category-btn" data-filter="job" data-i18n="jobs">Jobs & careers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opportunity cards -->
+    <section class="mt-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="section-title mb-0" data-i18n="featuredTitle">Explore opportunities</h2>
+        <span id="resultsCount" class="results-line" aria-live="polite"></span>
+      </div>
+
+      <div class="notice mb-4">
+        <strong data-i18n="noticeTitle">Before you apply:</strong>
+        <span data-i18n="noticeText">
+          Open the official portal to verify current deadlines, eligibility,
+          required documents and application conditions. Listings here are
+          starting points, not a guarantee that every scheme is open to you.
+        </span>
+      </div>
+
+      <div id="opportunityGrid" class="row g-4">
+
+        <!-- Scholarship -->
+        <div class="col-md-6 col-xl-4 opportunity-item"
+          data-category="scholarship"
+          data-search="national scholarship portal nsp government scholarship student central state merit welfare 2026 2027">
+          <article class="opportunity-card">
+            <div class="opportunity-icon">🎓</div>
+            <div class="official-tag">✓ Official Government Portal</div>
+            <span class="type-tag" data-i18n="scholarshipTag">SCHOLARSHIP</span>
+            <h3 data-i18n="nspTitle">National Scholarship Portal (NSP)</h3>
+            <p data-i18n="nspText">
+              Explore central and state scholarship schemes, check eligibility
+              and apply through the official student portal.
+            </p>
+            <div class="meta">
+              <div><strong data-i18n="forLabel">For:</strong> <span data-i18n="nspFor">Eligible school and college students</span></div>
+              <div><strong data-i18n="deadlineLabel">Deadline:</strong> <span data-i18n="checkPortal">Check the official scheme page</span></div>
+            </div>
+            <a class="btn-apply" href="https://scholarships.gov.in/Students"
+              target="_blank" rel="noopener noreferrer" data-i18n="applyNow">Explore & Apply ↗</a>
+          </article>
+        </div>
+
+        <!-- AICTE internship -->
+        <div class="col-md-6 col-xl-4 opportunity-item"
+          data-category="internship"
+          data-search="aicte national internship portal student internships work experience employer engineering university">
+          <article class="opportunity-card">
+            <div class="opportunity-icon">💼</div>
+            <div class="official-tag">✓ AICTE / Education Portal</div>
+            <span class="type-tag" data-i18n="internshipTag">INTERNSHIP</span>
+            <h3 data-i18n="aicteTitle">AICTE National Internship Portal</h3>
+            <p data-i18n="aicteText">
+              Browse internship listings and review the role, requirements,
+              location and application details on the portal.
+            </p>
+            <div class="meta">
+              <div><strong data-i18n="forLabel">For:</strong> <span data-i18n="aicteFor">Students and eligible candidates</span></div>
+              <div><strong data-i18n="deadlineLabel">Deadline:</strong> <span data-i18n="listingDeadline">Varies by listing</span></div>
+            </div>
+            <a class="btn-apply" href="https://internship.aicte-india.org/internships"
+              target="_blank" rel="noopener noreferrer" data-i18n="browseNow">Browse Internships ↗</a>
+          </article>
+        </div>
+
+        <!-- Skill India courses -->
+        <div class="col-md-6 col-xl-4 opportunity-item"
+          data-category="course"
+          data-search="skill india digital hub free online courses artificial intelligence data science cybersecurity coding digital marketing">
+          <article class="opportunity-card">
+            <div class="opportunity-icon">📚</div>
+            <div class="official-tag">✓ Government Skill Platform</div>
+            <span class="type-tag" data-i18n="courseTag">SKILL DEVELOPMENT</span>
+            <h3 data-i18n="skillTitle">Skill India Digital Hub</h3>
+            <p data-i18n="skillText">
+              Explore skill courses in areas such as AI, data science,
+              cybersecurity, coding and digital marketing. Check each course
+              for fees and certification details.
+            </p>
+            <div class="meta">
+              <div><strong data-i18n="forLabel">For:</strong> <span data-i18n="skillFor">Learners and job seekers</span></div>
+              <div><strong data-i18n="deadlineLabel">Deadline:</strong> <span data-i18n="courseDeadline">Varies by course</span></div>
+            </div>
+            <a class="btn-apply" href="https://courses.skillindiadigital.gov.in/courses/"
+              target="_blank" rel="noopener noreferrer" data-i18n="exploreCourses">Explore Courses ↗</a>
+          </article>
+        </div>
+
+        <!-- National Career Service -->
+        <div class="col-md-6 col-xl-4 opportunity-item"
+          data-category="job"
+          data-search="national career service ncs government jobs career counselling job fair employment india">
+          <article class="opportunity-card">
+            <div class="opportunity-icon">🧭</div>
+            <div class="official-tag">✓ Ministry of Labour & Employment</div>
+            <span class="type-tag" data-i18n="jobTag">JOBS & CAREERS</span>
+            <h3 data-i18n="ncsTitle">National Career Service (NCS)</h3>
+            <p data-i18n="ncsText">
+              Explore employment services, career guidance, job fairs and
+              official job-related resources.
+            </p>
+            <div class="meta">
+              <div><strong data-i18n="forLabel">For:</strong> <span data-i18n="ncsFor">Job seekers and career explorers</span></div>
+              <div><strong data-i18n="deadlineLabel">Deadline:</strong> <span data-i18n="listingDeadline">Varies by listing</span></div>
+            </div>
+            <a class="btn-apply" href="https://www.ncs.gov.in/"
+              target="_blank" rel="noopener noreferrer" data-i18n="visitPortal">Visit Official Portal ↗</a>
+          </article>
+        </div>
+
+        <!-- Government job links -->
+        <div class="col-md-6 col-xl-4 opportunity-item"
+          data-category="job"
+          data-search="government jobs recruitment portal ministry department government vacancy careers india">
+          <article class="opportunity-card">
+            <div class="opportunity-icon">🏛️</div>
+            <div class="official-tag">✓ Government Recruitment Links</div>
+            <span class="type-tag" data-i18n="jobTag">JOBS & CAREERS</span>
+            <h3 data-i18n="govJobsTitle">Government Job Vacancies</h3>
+            <p data-i18n="govJobsText">
+              Use the National Career Service directory to find official
+              recruitment pages for government departments and organisations.
+            </p>
+            <div class="meta">
+              <div><strong data-i18n="forLabel">For:</strong> <span data-i18n="govJobsFor">Candidates meeting each vacancy's criteria</span></div>
+              <div><strong data-i18n="deadlineLabel">Deadline:</strong> <span data-i18n="checkNotice">Check each recruitment notice</span></div>
+            </div>
+            <a class="btn-apply" href="https://www.ncs.gov.in/pages/govt-job-vacancies.aspx"
+              target="_blank" rel="noopener noreferrer" data-i18n="viewVacancies">View Recruitment Links ↗</a>
+          </article>
+        </div>
+
+        <!-- NSP scheme listing -->
+        <div class="col-md-6 col-xl-4 opportunity-item"
+          data-category="scholarship"
+          data-search="pm usp central sector scholarship college university students merit based nsp 2026 2027">
+          <article class="opportunity-card">
+            <div class="opportunity-icon">🏅</div>
+            <div class="official-tag">✓ Listed on National Scholarship Portal</div>
+            <span class="type-tag" data-i18n="scholarshipTag">SCHOLARSHIP</span>
+            <h3 data-i18n="pmUspTitle">PM-USP Central Sector Scholarship</h3>
+            <p data-i18n="pmUspText">
+              Review the Central Sector Scheme of Scholarship for College and
+              University Students and verify the current renewal rules,
+              eligibility and dates on NSP.
+            </p>
+            <div class="meta">
+              <div><strong data-i18n="forLabel">For:</strong> <span data-i18n="pmUspFor">Eligible college and university students</span></div>
+              <div><strong data-i18n="deadlineLabel">Deadline:</strong> 31 Oct 2026 <span data-i18n="renewalOnly">for the currently listed renewal window; verify scheme details</span></div>
+            </div>
+            <a class="btn-apply" href="https://scholarships.gov.in/All-Scholarships"
+              target="_blank" rel="noopener noreferrer" data-i18n="checkEligibility">Check Scheme & Eligibility ↗</a>
+          </article>
+        </div>
+
+      </div>
+
+      <div id="emptyState" class="mt-3">
+        <h3 data-i18n="emptyTitle">No matching opportunities found</h3>
+        <p class="section-subtitle" data-i18n="emptyText">Try another keyword or select a different category.</p>
+        <button id="resetSearch" class="btn-apply border-0" data-i18n="resetFilters">Reset filters</button>
+      </div>
+    </section>
+
+    <!-- Official portals -->
+    <section class="mt-5 pt-2">
+      <h2 class="section-title" data-i18n="portalsTitle">Trusted official portals</h2>
+      <p class="section-subtitle" data-i18n="portalsSubtitle">
+        Use these websites to verify application details and find additional opportunities.
+      </p>
+
+      <div class="row g-3 mt-2">
+        <div class="col-md-6 col-xl-3">
+          <div class="portal-card">
+            <div class="portal-icon">🎓</div>
+            <h3>National Scholarship Portal</h3>
+            <p data-i18n="portalScholarshipText">Central and state scholarship information.</p>
+            <a class="btn-secondary-link" href="https://scholarships.gov.in/"
+              target="_blank" rel="noopener noreferrer" data-i18n="openWebsite">Open website ↗</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="portal-card">
+            <div class="portal-icon">💼</div>
+            <h3>AICTE Internship Portal</h3>
+            <p data-i18n="portalInternshipText">Browse internships and check role requirements.</p>
+            <a class="btn-secondary-link" href="https://internship.aicte-india.org/internships"
+              target="_blank" rel="noopener noreferrer" data-i18n="openWebsite">Open website ↗</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="portal-card">
+            <div class="portal-icon">📘</div>
+            <h3>Skill India Digital Hub</h3>
+            <p data-i18n="portalSkillText">Discover courses and skill-development opportunities.</p>
+            <a class="btn-secondary-link" href="https://www.skillindiadigital.gov.in/free-online-courses/"
+              target="_blank" rel="noopener noreferrer" data-i18n="openWebsite">Open website ↗</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="portal-card">
+            <div class="portal-icon">🧭</div>
+            <h3>National Career Service</h3>
+            <p data-i18n="portalCareerText">Employment services, career guidance and job resources.</p>
+            <a class="btn-secondary-link" href="https://www.ncs.gov.in/"
+              target="_blank" rel="noopener noreferrer" data-i18n="openWebsite">Open website ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice mt-4">
+      <strong data-i18n="safetyTitle">Stay safe online:</strong>
+      <span data-i18n="safetyText">
+        Verify the website address before sharing documents or personal information.
+        Never pay a recruiter who claims to guarantee a job. NCS states its services
+        are free of charge.
+      </span>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Siksha Sathi | Nextech 2.0
+    <div class="mt-2" data-i18n="footerText">Learn. Grow. Discover your next opportunity.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const translations = {
+      en: {
+        eyebrow:"Your future starts here",
+        heroTitle:"Discover Opportunities. Build Your Future.",
+        heroText:"Find scholarships, internships, free skill courses and career resources from official portals — all in one place.",
+        trustedText:"Official resources • Student focused • Free to explore",
+        findTitle:"Find your opportunity",
+        findSubtitle:"Search by name or keyword, then filter by the opportunity type.",
+        searchLabel:"Search opportunities",
+        searchPlaceholder:"Try scholarship, internship, AI...",
+        filterLabel:"Filter by category",
+        allCategories:"All categories",
+        all:"All",
+        scholarships:"Scholarships",
+        internships:"Internships",
+        courses:"Free courses",
+        jobs:"Jobs & careers",
+        featuredTitle:"Explore opportunities",
+        noticeTitle:"Before you apply:",
+        noticeText:"Open the official portal to verify current deadlines, eligibility, required documents and application conditions. Listings here are starting points, not a guarantee that every scheme is open to you.",
+        scholarshipTag:"SCHOLARSHIP",
+        internshipTag:"INTERNSHIP",
+        courseTag:"SKILL DEVELOPMENT",
+        jobTag:"JOBS & CAREERS",
+        forLabel:"For:",
+        deadlineLabel:"Deadline:",
+        checkPortal:"Check the official scheme page",
+        listingDeadline:"Varies by listing",
+        courseDeadline:"Varies by course",
+        checkNotice:"Check each recruitment notice",
+        renewalOnly:"for the currently listed renewal window; verify scheme details",
+        nspTitle:"National Scholarship Portal (NSP)",
+        nspText:"Explore central and state scholarship schemes, check eligibility and apply through the official student portal.",
+        nspFor:"Eligible school and college students",
+        aicteTitle:"AICTE National Internship Portal",
+        aicteText:"Browse internship listings and review the role, requirements, location and application details on the portal.",
+        aicteFor:"Students and eligible candidates",
+        skillTitle:"Skill India Digital Hub",
+        skillText:"Explore skill courses in areas such as AI, data science, cybersecurity, coding and digital marketing. Check each course for fees and certification details.",
+        skillFor:"Learners and job seekers",
+        ncsTitle:"National Career Service (NCS)",
+        ncsText:"Explore employment services, career guidance, job fairs and official job-related resources.",
+        ncsFor:"Job seekers and career explorers",
+        govJobsTitle:"Government Job Vacancies",
+        govJobsText:"Use the National Career Service directory to find official recruitment pages for government departments and organisations.",
+        govJobsFor:"Candidates meeting each vacancy's criteria",
+        pmUspTitle:"PM-USP Central Sector Scholarship",
+        pmUspText:"Review the Central Sector Scheme of Scholarship for College and University Students and verify the current renewal rules, eligibility and dates on NSP.",
+        pmUspFor:"Eligible college and university students",
+        applyNow:"Explore & Apply ↗",
+        browseNow:"Browse Internships ↗",
+        exploreCourses:"Explore Courses ↗",
+        visitPortal:"Visit Official Portal ↗",
+        viewVacancies:"View Recruitment Links ↗",
+        checkEligibility:"Check Scheme & Eligibility ↗",
+        emptyTitle:"No matching opportunities found",
+        emptyText:"Try another keyword or select a different category.",
+        resetFilters:"Reset filters",
+        portalsTitle:"Trusted official portals",
+        portalsSubtitle:"Use these websites to verify application details and find additional opportunities.",
+        portalScholarshipText:"Central and state scholarship information.",
+        portalInternshipText:"Browse internships and check role requirements.",
+        portalSkillText:"Discover courses and skill-development opportunities.",
+        portalCareerText:"Employment services, career guidance and job resources.",
+        openWebsite:"Open website ↗",
+        safetyTitle:"Stay safe online:",
+        safetyText:"Verify the website address before sharing documents or personal information. Never pay a recruiter who claims to guarantee a job. NCS states its services are free of charge.",
+        footerText:"Learn. Grow. Discover your next opportunity.",
+        results:"Showing {count} opportunities",
+        languageSaved:"Language preference updated."
+      },
+
+      hi: {
+        eyebrow:"आपका भविष्य यहीं से शुरू होता है",
+        heroTitle:"अवसर खोजें। अपना भविष्य बनाएँ।",
+        heroText:"छात्रवृत्ति, इंटर्नशिप, मुफ्त कौशल पाठ्यक्रम और करियर की जानकारी आधिकारिक पोर्टल पर खोजें।",
+        trustedText:"आधिकारिक संसाधन • छात्रों के लिए • खोजने के लिए मुफ्त",
+        findTitle:"अपने लिए अवसर खोजें",
+        findSubtitle:"नाम या कीवर्ड से खोजें और श्रेणी के अनुसार फ़िल्टर करें।",
+        searchLabel:"अवसर खोजें",
+        searchPlaceholder:"छात्रवृत्ति, इंटर्नशिप, AI लिखें...",
+        filterLabel:"श्रेणी चुनें",
+        allCategories:"सभी श्रेणियाँ",
+        all:"सभी",
+        scholarships:"छात्रवृत्ति",
+        internships:"इंटर्नशिप",
+        courses:"मुफ्त पाठ्यक्रम",
+        jobs:"नौकरी और करियर",
+        featuredTitle:"अवसर देखें",
+        noticeTitle:"आवेदन से पहले:",
+        noticeText:"अंतिम तिथि, पात्रता, दस्तावेज़ और नियम आधिकारिक पोर्टल पर जाँचें। हर योजना सभी छात्रों के लिए उपलब्ध नहीं होती।",
+        scholarshipTag:"छात्रवृत्ति",
+        internshipTag:"इंटर्नशिप",
+        courseTag:"कौशल विकास",
+        jobTag:"नौकरी और करियर",
+        forLabel:"किसके लिए:",
+        deadlineLabel:"अंतिम तिथि:",
+        checkPortal:"आधिकारिक योजना देखें",
+        listingDeadline:"हर सूची के अनुसार अलग",
+        courseDeadline:"हर पाठ्यक्रम के अनुसार अलग",
+        checkNotice:"भर्ती सूचना देखें",
+        renewalOnly:"वर्तमान नवीनीकरण अवधि के लिए; विवरण जाँचें",
+        nspTitle:"राष्ट्रीय छात्रवृत्ति पोर्टल (NSP)",
+        nspText:"केंद्र और राज्य की छात्रवृत्ति योजनाएँ देखें, पात्रता जाँचें और आधिकारिक पोर्टल पर आवेदन करें।",
+        nspFor:"पात्र स्कूल और कॉलेज के छात्र",
+        aicteTitle:"AICTE राष्ट्रीय इंटर्नशिप पोर्टल",
+        aicteText:"इंटर्नशिप, भूमिका, आवश्यकताएँ और आवेदन की जानकारी देखें।",
+        aicteFor:"छात्र और पात्र उम्मीदवार",
+        skillTitle:"स्किल इंडिया डिजिटल हब",
+        skillText:"AI, डेटा साइंस, साइबर सुरक्षा, कोडिंग और डिजिटल मार्केटिंग जैसे कौशल पाठ्यक्रम खोजें।",
+        skillFor:"सीखने वाले और नौकरी खोजने वाले",
+        ncsTitle:"राष्ट्रीय करियर सेवा (NCS)",
+        ncsText:"रोजगार सेवाएँ, करियर मार्गदर्शन और जॉब फेयर देखें।",
+        ncsFor:"नौकरी और करियर खोजने वाले",
+        govJobsTitle:"सरकारी नौकरी की रिक्तियाँ",
+        govJobsText:"सरकारी विभागों की आधिकारिक भर्ती वेबसाइटों के लिंक खोजें।",
+        govJobsFor:"प्रत्येक भर्ती की पात्रता पूरी करने वाले उम्मीदवार",
+        pmUspTitle:"PM-USP केंद्रीय क्षेत्र छात्रवृत्ति",
+        pmUspText:"कॉलेज और विश्वविद्यालय के छात्रों की केंद्रीय छात्रवृत्ति योजना की पात्रता और नवीनीकरण नियम आधिकारिक NSP पर जाँचें।",
+        pmUspFor:"पात्र कॉलेज और विश्वविद्यालय के छात्र",
+        applyNow:"जानें और आवेदन करें ↗",
+        browseNow:"इंटर्नशिप देखें ↗",
+        exploreCourses:"पाठ्यक्रम देखें ↗",
+        visitPortal:"आधिकारिक पोर्टल खोलें ↗",
+        viewVacancies:"भर्ती लिंक देखें ↗",
+        checkEligibility:"योजना और पात्रता जाँचें ↗",
+        emptyTitle:"कोई मेल खाता अवसर नहीं मिला",
+        emptyText:"दूसरा कीवर्ड लिखें या श्रेणी बदलें।",
+        resetFilters:"फ़िल्टर रीसेट करें",
+        portalsTitle:"विश्वसनीय आधिकारिक पोर्टल",
+        portalsSubtitle:"आवेदन का विवरण जाँचने और अन्य अवसर खोजने के लिए इन वेबसाइटों का उपयोग करें।",
+        portalScholarshipText:"केंद्र और राज्य की छात्रवृत्ति जानकारी।",
+        portalInternshipText:"इंटर्नशिप और आवश्यकताएँ देखें।",
+        portalSkillText:"कौशल पाठ्यक्रम और प्रशिक्षण खोजें।",
+        portalCareerText:"रोजगार सेवा और करियर संसाधन।",
+        openWebsite:"वेबसाइट खोलें ↗",
+        safetyTitle:"ऑनलाइन सुरक्षित रहें:",
+        safetyText:"दस्तावेज़ देने से पहले वेबसाइट जाँचें। नौकरी की गारंटी के नाम पर किसी को पैसे न दें। NCS की सेवाएँ निःशुल्क हैं।",
+        footerText:"सीखें। आगे बढ़ें। नए अवसर खोजें।",
+        results:"{count} अवसर दिखाए जा रहे हैं",
+        languageSaved:"भाषा की पसंद अपडेट हो गई है।"
+      },
+
+      or: {
+        eyebrow:"ଆପଣଙ୍କ ଭବିଷ୍ୟତ ଏଠାରୁ ଆରମ୍ଭ",
+        heroTitle:"ସୁଯୋଗ ଖୋଜନ୍ତୁ। ଭବିଷ୍ୟତ ଗଢ଼ନ୍ତୁ।",
+        heroText:"ସରକାରୀ ପୋର୍ଟାଲରେ ଛାତ୍ରବୃତ୍ତି, ଇଣ୍ଟର୍ନସିପ୍, ମାଗଣା ଦକ୍ଷତା ପାଠ୍ୟକ୍ରମ ଓ କ୍ୟାରିୟର ସୂଚନା ଖୋଜନ୍ତୁ।",
+        trustedText:"ସରକାରୀ ସୂଚନା • ଛାତ୍ରଛାତ୍ରୀଙ୍କ ପାଇଁ • ମାଗଣାରେ ଖୋଜନ୍ତୁ",
+        findTitle:"ଆପଣଙ୍କ ସୁଯୋଗ ଖୋଜନ୍ତୁ",
+        findSubtitle:"ନାମ କିମ୍ବା ଶବ୍ଦ ଦ୍ୱାରା ଖୋଜନ୍ତୁ ଏବଂ ବର୍ଗ ଅନୁସାରେ ଛାଣନ୍ତୁ।",
+        searchLabel:"ସୁଯୋଗ ଖୋଜନ୍ତୁ",
+        searchPlaceholder:"ଛାତ୍ରବୃତ୍ତି, ଇଣ୍ଟର୍ନସିପ୍, AI ଲେଖନ୍ତୁ...",
+        filterLabel:"ବର୍ଗ ବାଛନ୍ତୁ",
+        allCategories:"ସମସ୍ତ ବର୍ଗ",
+        all:"ସମସ୍ତ",
+        scholarships:"ଛାତ୍ରବୃତ୍ତି",
+        internships:"ଇଣ୍ଟର୍ନସିପ୍",
+        courses:"ମାଗଣା ପାଠ୍ୟକ୍ରମ",
+        jobs:"ଚାକିରି ଓ କ୍ୟାରିୟର",
+        featuredTitle:"ସୁଯୋଗ ଦେଖନ୍ତୁ",
+        noticeTitle:"ଆବେଦନ ପୂର୍ବରୁ:",
+        noticeText:"ଶେଷ ତାରିଖ, ଯୋଗ୍ୟତା ଓ ଆବଶ୍ୟକ ଦଲିଲ ସରକାରୀ ପୋର୍ଟାଲରେ ଯାଞ୍ଚ କରନ୍ତୁ। ସମସ୍ତ ଯୋଜନା ସମସ୍ତଙ୍କ ପାଇଁ ନୁହେଁ।",
+        scholarshipTag:"ଛାତ୍ରବୃତ୍ତି",
+        internshipTag:"ଇଣ୍ଟର୍ନସିପ୍",
+        courseTag:"ଦକ୍ଷତା ବିକାଶ",
+        jobTag:"ଚାକିରି ଓ କ୍ୟାରିୟର",
+        forLabel:"କାହା ପାଇଁ:",
+        deadlineLabel:"ଶେଷ ତାରିଖ:",
+        checkPortal:"ସରକାରୀ ଯୋଜନା ଯାଞ୍ଚ କରନ୍ତୁ",
+        listingDeadline:"ପ୍ରତ୍ୟେକ ତାଲିକା ଅନୁସାରେ",
+        courseDeadline:"ପାଠ୍ୟକ୍ରମ ଅନୁସାରେ",
+        checkNotice:"ନିଯୁକ୍ତି ସୂଚନା ଯାଞ୍ଚ କରନ୍ତୁ",
+        renewalOnly:"ବର୍ତ୍ତମାନର ନବୀକରଣ ସମୟ ପାଇଁ; ବିବରଣୀ ଯାଞ୍ଚ କରନ୍ତୁ",
+        nspTitle:"ଜାତୀୟ ଛାତ୍ରବୃତ୍ତି ପୋର୍ଟାଲ",
+        nspText:"କେନ୍ଦ୍ର ଓ ରାଜ୍ୟ ଛାତ୍ରବୃତ୍ତି ଯୋଜନା ଦେଖନ୍ତୁ, ଯୋଗ୍ୟତା ଯାଞ୍ଚ କରନ୍ତୁ ଓ ଆବେଦନ କରନ୍ତୁ।",
+        nspFor:"ଯୋଗ୍ୟ ସ୍କୁଲ ଓ କଲେଜ ଛାତ୍ରଛାତ୍ରୀ",
+        aicteTitle:"AICTE ଜାତୀୟ ଇଣ୍ଟର୍ନସିପ୍ ପୋର୍ଟାଲ",
+        aicteText:"ଇଣ୍ଟର୍ନସିପ୍, ଆବଶ୍ୟକତା ଓ ଆବେଦନ ବିବରଣୀ ଦେଖନ୍ତୁ।",
+        aicteFor:"ଛାତ୍ରଛାତ୍ରୀ ଓ ଯୋଗ୍ୟ ପ୍ରାର୍ଥୀ",
+        skillTitle:"ସ୍କିଲ୍ ଇଣ୍ଡିଆ ଡିଜିଟାଲ୍ ହବ୍",
+        skillText:"AI, ଡାଟା ସାଇନ୍ସ, ସାଇବର ସୁରକ୍ଷା ଓ କୋଡିଂ ପରି ଦକ୍ଷତା ପାଠ୍ୟକ୍ରମ ଖୋଜନ୍ତୁ।",
+        skillFor:"ଶିକ୍ଷାର୍ଥୀ ଓ ଚାକିରି ଖୋଜୁଥିବା ବ୍ୟକ୍ତି",
+        ncsTitle:"ଜାତୀୟ କ୍ୟାରିୟର ସେବା",
+        ncsText:"ଚାକିରି ସେବା, କ୍ୟାରିୟର ପରାମର୍ଶ ଓ ଜବ୍ ଫେୟାର ବିଷୟରେ ଜାଣନ୍ତୁ।",
+        ncsFor:"ଚାକିରି ଖୋଜୁଥିବା ବ୍ୟକ୍ତି",
+        govJobsTitle:"ସରକାରୀ ଚାକିରି ଖାଲି ପଦ",
+        govJobsText:"ସରକାରୀ ବିଭାଗର ଅଫିସିଆଲ୍ ନିଯୁକ୍ତି ଲିଙ୍କ୍ ଖୋଜନ୍ତୁ।",
+        govJobsFor:"ଯୋଗ୍ୟତା ପୂରଣ କରୁଥିବା ପ୍ରାର୍ଥୀ",
+        pmUspTitle:"PM-USP କେନ୍ଦ୍ରୀୟ ଛାତ୍ରବୃତ୍ତି",
+        pmUspText:"କଲେଜ ଓ ବିଶ୍ୱବିଦ୍ୟାଳୟ ଛାତ୍ରବୃତ୍ତିର ଯୋଗ୍ୟତା ଓ ନବୀକରଣ ନିୟମ NSP ରେ ଯାଞ୍ଚ କରନ୍ତୁ।",
+        pmUspFor:"ଯୋଗ୍ୟ କଲେଜ ଓ ବିଶ୍ୱବିଦ୍ୟାଳୟ ଛାତ୍ରଛାତ୍ରୀ",
+        applyNow:"ଦେଖନ୍ତୁ ଓ ଆବେଦନ କରନ୍ତୁ ↗",
+        browseNow:"ଇଣ୍ଟର୍ନସିପ୍ ଦେଖନ୍ତୁ ↗",
+        exploreCourses:"ପାଠ୍ୟକ୍ରମ ଦେଖନ୍ତୁ ↗",
+        visitPortal:"ସରକାରୀ ପୋର୍ଟାଲ ଖୋଲନ୍ତୁ ↗",
+        viewVacancies:"ନିଯୁକ୍ତି ଲିଙ୍କ୍ ଦେଖନ୍ତୁ ↗",
+        checkEligibility:"ଯୋଜନା ଓ ଯୋଗ୍ୟତା ଯାଞ୍ଚ ↗",
+        emptyTitle:"କୌଣସି ମେଳ ଖାଉଥିବା ସୁଯୋଗ ମିଳିଲା ନାହିଁ",
+        emptyText:"ଅନ୍ୟ ଶବ୍ଦ ଲେଖନ୍ତୁ କିମ୍ବା ବର୍ଗ ବଦଳାନ୍ତୁ।",
+        resetFilters:"ଫିଲ୍ଟର୍ ପୁନଃସେଟ୍",
+        portalsTitle:"ବିଶ୍ୱସନୀୟ ସରକାରୀ ପୋର୍ଟାଲ",
+        portalsSubtitle:"ଆବେଦନ ବିବରଣୀ ଯାଞ୍ଚ ଓ ଅଧିକ ସୁଯୋଗ ଖୋଜିବା ପାଇଁ ଏହି ୱେବସାଇଟ୍ ବ୍ୟବହାର କରନ୍ତୁ।",
+        portalScholarshipText:"କେନ୍ଦ୍ର ଓ ରାଜ୍ୟ ଛାତ୍ରବୃତ୍ତି ସୂଚନା।",
+        portalInternshipText:"ଇଣ୍ଟର୍ନସିପ୍ ଓ ଆବଶ୍ୟକତା ଦେଖନ୍ତୁ।",
+        portalSkillText:"ଦକ୍ଷତା ପାଠ୍ୟକ୍ରମ ଖୋଜନ୍ତୁ।",
+        portalCareerText:"ଚାକିରି ଓ କ୍ୟାରିୟର ସମ୍ବଳ।",
+        openWebsite:"ୱେବସାଇଟ୍ ଖୋଲନ୍ତୁ ↗",
+        safetyTitle:"ଅନଲାଇନରେ ସୁରକ୍ଷିତ ରୁହନ୍ତୁ:",
+        safetyText:"ଦଲିଲ ଦେବା ପୂର୍ବରୁ ୱେବସାଇଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ। ଚାକିରି ନିଶ୍ଚିତ କରିବା ନାମରେ କାହାକୁ ଟଙ୍କା ଦିଅନ୍ତୁ ନାହିଁ। NCS ସେବା ମାଗଣା।",
+        footerText:"ଶିଖନ୍ତୁ। ଆଗକୁ ବଢ଼ନ୍ତୁ। ନୂଆ ସୁଯୋଗ ଖୋଜନ୍ତୁ।",
+        results:"{count}ଟି ସୁଯୋଗ ଦେଖାଯାଉଛି",
+        languageSaved:"ଭାଷା ପସନ୍ଦ ଅପଡେଟ୍ ହୋଇଛି।"
+      }
+    };
+
+    // English fallback for languages whose translations are not
+    // included yet. This avoids showing incorrect translations.
+    const languageNames = {
+      en: "English", hi: "Hindi", or: "Odia", kxu: "Kui",
+      bn: "Bengali", ta: "Tamil", te: "Telugu", mr: "Marathi"
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const languageSelect = document.getElementById("languageSelect");
+    const opportunityItems = [...document.querySelectorAll(".opportunity-item")];
+    const categoryButtons = [...document.querySelectorAll("[data-filter]")];
+
+    let activeCategory = "all";
+
+    function validLanguage(value) {
+      return Object.hasOwn(languageNames, value) ? value : "en";
+    }
+
+    function getInitialLanguage() {
+      const url = new URLSearchParams(window.location.search);
+      const fromUrl = url.get("lang");
+      const fromStorage = localStorage.getItem("nextechLanguage");
+      return validLanguage(fromUrl || fromStorage || "en");
+    }
+
+    function translatePage(language) {
+      const dictionary = translations[language] || translations.en;
+
+      document.documentElement.lang = language === "or" ? "or" : language;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) {
+          element.textContent = dictionary[key];
+        } else if (translations.en[key]) {
+          element.textContent = translations.en[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        element.placeholder = dictionary[key] || translations.en[key] || "";
+      });
+
+      // Preserve the current search/filter while switching language.
+      filterOpportunities();
+    }
+
+    function filterOpportunities() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      opportunityItems.forEach(item => {
+        const category = item.dataset.category;
+        const searchText = (
+          item.dataset.search + " " + item.innerText
+        ).toLowerCase();
+
+        const matchesCategory =
+          activeCategory === "all" || category === activeCategory;
+        const matchesSearch = !query || searchText.includes(query);
+        const visible = matchesCategory && matchesSearch;
+
+        item.classList.toggle("d-none", !visible);
+
+        if (visible) visibleCount++;
+      });
+
+      document.getElementById("emptyState").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+      const dictionary = translations[languageSelect.value] || translations.en;
+      document.getElementById("resultsCount").textContent =
+        (dictionary.results || translations.en.results)
+          .replace("{count}", visibleCount);
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      categorySelect.value = category;
+
+      categoryButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.filter === category);
+      });
+
+      filterOpportunities();
+    }
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        setCategory(button.dataset.filter);
+      });
+    });
+
+    categorySelect.addEventListener("change", () => {
+      setCategory(categorySelect.value);
+    });
+
+    searchInput.addEventListener("input", filterOpportunities);
+
+    document.getElementById("resetSearch").addEventListener("click", () => {
+      searchInput.value = "";
+      setCategory("all");
+      filterOpportunities();
+    });
+
+    languageSelect.addEventListener("change", () => {
+      const language = validLanguage(languageSelect.value);
+
+      localStorage.setItem("nextechLanguage", language);
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", language);
+      window.history.replaceState({}, "", url);
+
+      translatePage(language);
+    });
+
+    // Start with language selected on the previous page or saved locally.
+    const initialLanguage = getInitialLanguage();
+    languageSelect.value = initialLanguage;
+
+    const dashboardLink = document.getElementById("dashboardLink");
+    dashboardLink.href = "dashboard.html?lang=" +
+      encodeURIComponent(initialLanguage);
+
+    translatePage(initialLanguage);
+  </script>
+
+</body>
+</html>

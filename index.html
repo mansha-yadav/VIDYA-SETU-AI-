@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sSikhya Sathi | Choose Your Language</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #174c43;
+            --primary-dark: #10382f;
+            --accent: #c7a66a;
+            --background: #f7f7f2;
+            --text: #202b27;
+            --muted: #77817b;
+            --border: #e3e6de;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .navbar {
+            padding: 22px 0;
+            background: transparent;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            color: white;
+            background: var(--primary);
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .brand-subtitle {
+            display: block;
+            margin-top: 1px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .top-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .language-section {
+            min-height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            padding: 45px 0 60px;
+        }
+
+        .welcome-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            padding: 9px 15px;
+            color: var(--primary);
+            background: #e8eee8;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        h1 {
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 5vw, 64px);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .intro-text {
+            max-width: 460px;
+            margin: 0 auto 35px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .language-card {
+            position: relative;
+            height: 100%;
+            padding: 22px 18px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: border-color 0.25s ease,
+                        background 0.25s ease,
+                        transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .language-card:hover {
+            transform: translateY(-3px);
+            border-color: #9eb7aa;
+            box-shadow: 0 10px 25px rgba(23, 76, 67, 0.06);
+        }
+
+        .language-card.selected {
+            background: #eef4ef;
+            border: 1.5px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(23, 76, 67, 0.07);
+        }
+
+        .language-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .language-flag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 14px;
+            background: #f5f5ef;
+            border-radius: 13px;
+            font-size: 27px;
+        }
+
+        .language-name {
+            margin-bottom: 4px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .language-native {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .selection-mark {
+            position: absolute;
+            top: 11px;
+            right: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            color: white;
+            background: var(--primary);
+            border-radius: 50%;
+            font-size: 11px;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: 0.2s ease;
+        }
+
+        .language-card.selected .selection-mark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .continue-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 340px;
+            min-height: 56px;
+            margin: 32px auto 0;
+            color: #fff;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .continue-btn:hover:not(:disabled) {
+            color: #fff;
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .continue-btn:disabled {
+            background: #a6b3ad;
+            cursor: not-allowed;
+        }
+
+        .continue-btn .arrow {
+            font-size: 19px;
+            transition: transform 0.2s ease;
+        }
+
+        .continue-btn:hover:not(:disabled) .arrow {
+            transform: translateX(4px);
+        }
+
+        .privacy-note {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .privacy-note span {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .footer {
+            padding: 18px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer-link {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        .error-message {
+            min-height: 18px;
+            margin-top: 12px;
+            color: #a33d32;
+            font-size: 12px;
+        }
+
+        @media (max-width: 576px) {
+            .navbar {
+                padding: 16px 0;
+            }
+
+            .language-section {
+                min-height: auto;
+                padding: 48px 0;
+            }
+
+            h1 {
+                font-size: 43px;
+            }
+
+            .intro-text {
+                font-size: 14px;
+            }
+
+            .language-card {
+                padding: 18px 10px;
+                border-radius: 13px;
+            }
+
+            .language-name {
+                font-size: 13px;
+            }
+
+            .language-native {
+                font-size: 11px;
+            }
+
+            .language-flag {
+                width: 42px;
+                height: 42px;
+                font-size: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="brand" aria-label="Nextech 2.0 home">
+                <div class="brand-icon">N</div>
+                <div>
+                    Sikhya Sathi
+                    <span class="brand-subtitle">Innovation for all</span>
+                </div>
+            </a>
+
+            <div class="top-label d-none d-sm-block">
+                Welcome to Sikhya Sathi
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Language Selection -->
+    <main class="language-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 col-xl-8 text-center">
+
+                    <div class="welcome-label">
+                        <span class="welcome-dot"></span>
+                        YOUR JOURNEY STARTS HERE
+                    </div>
+
+                    <h1>
+                        Your language.<br>
+                        <span>Your experience.</span>
+                    </h1>
+
+                    <p class="intro-text">
+                        Technology should speak your language.
+                        Choose your preferred language to continue
+                        to a more accessible, inclusive, and
+                        personalized experience.
+                    </p>
+
+                    <div class="row g-3 justify-content-center"
+                         id="languageContainer"
+                         role="group"
+                         aria-label="Choose your preferred language">
+
+                        <!-- English -->
+                        <div class="col-6 col-md-4">
+                            <div class="language-card"
+                                 tabindex="0"
+                                 role="radio"
+                                 aria-checked="false"
+                                 data-language="en"
+                                 data-name="English">
+
+                                <span class="selection-mark">✓</span>
+                                <div class="language-flag">🇬🇧</div>
+                                <h2 class="language-name">English</h2>
+                                <p class="language-native mb-0">English</p>
+                            </div>
+                        </div>
+                        <!-- Odia -->
+<div class="col-6 col-md-4">
+    <div class="language-card"
+         tabindex="0"
+         role="radio"
+         aria-checked="false"
+         data-language="or"
+         data-name="Odia">
+
+        <span class="selection-mark">✓</span>
+        <div class="language-flag">🇮🇳</div>
+        <h2 class="language-name">Odia</h2>
+        <p class="language-native mb-0">ଓଡ଼ିଆ</p>
+    </div>
+</div>
+
+
+                        <!-- Hindi -->
+                        <div class="col-6 col-md-4">
+                            <div class="language-card"
+                                 tabindex="0"
+                                 role="radio"
+                                 aria-checked="false"
+                                 data-language="hi"
+                                 data-name="Hindi">
+
+                                <span class="selection-mark">✓</span>
+                                <div class="language-flag">🇮🇳</div>
+                                <h2 class="language-name">Hindi</h2>
+                                <p class="language-native mb-0">हिन्दी</p>
+                            </div>
+                        </div>
+
+                        <!-- Bengali -->
+                        <div class="col-6 col-md-4">
+                            <div class="language-card"
+                                 tabindex="0"
+                                 role="radio"
+                                 aria-checked="false"
+                                 data-language="bn"
+                                 data-name="Bengali">
+
+                                <span class="selection-mark">✓</span>
+                                <div class="language-flag">🇮🇳</div>
+                                <h2 class="language-name">Bengali</h2>
+                                <p class="language-native mb-0">বাংলা</p>
+                            </div>
+                        </div>
+
+                        <!-- Tamil -->
+                        <div class="col-6 col-md-4">
+                            <div class="language-card"
+                                 tabindex="0"
+                                 role="radio"
+                                 aria-checked="false"
+                                 data-language="ta"
+                                 data-name="Tamil">
+
+                                <span class="selection-mark">✓</span>
+                                <div class="language-flag">🇮🇳</div>
+                                <h2 class="language-name">Tamil</h2>
+                                <p class="language-native mb-0">தமிழ்</p>
+                            </div>
+                        </div>
+
+                        <!-- Telugu -->
+                        <div class="col-6 col-md-4">
+                            <div class="language-card"
+                                 tabindex="0"
+                                 role="radio"
+                                 aria-checked="false"
+                                 data-language="te"
+                                 data-name="Telugu">
+
+                                <span class="selection-mark">✓</span>
+                                <div class="language-flag">🇮🇳</div>
+                                <h2 class="language-name">Telugu</h2>
+                                <p class="language-native mb-0">తెలుగు</p>
+                            </div>
+                        </div>
+
+                        <!-- Marathi -->
+                        <div class="col-6 col-md-4">
+                            <div class="language-card"
+                                 tabindex="0"
+                                 role="radio"
+                                 aria-checked="false"
+                                 data-language="mr"
+                                 data-name="Marathi">
+
+                                <span class="selection-mark">✓</span>
+                                <div class="language-flag">🇮🇳</div>
+                                <h2 class="language-name">Marathi</h2>
+                                <p class="language-native mb-0">मराठी</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="error-message"
+                         id="errorMessage"
+                         aria-live="polite"></div>
+
+                    <button class="btn continue-btn"
+                            id="continueButton"
+                            type="button"
+                            disabled>
+
+                        Continue to Nextech
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <p class="privacy-note">
+                        <span>●</span>
+                        You can change your language preferences later.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container d-flex flex-column flex-sm-row
+                    justify-content-between align-items-center gap-2">
+            <p class="mb-0">
+                © <span id="currentYear"></span> Nextech 2.0.
+                Built for everyone.
+            </p>
+
+            <div class="d-flex gap-3">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Accessibility</a>
+                <a href="#" class="footer-link">Help</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const languageCards = document.querySelectorAll('.language-card');
+        const continueButton = document.getElementById('continueButton');
+        const errorMessage = document.getElementById('errorMessage');
+
+        let selectedLanguage = null;
+
+        // Display the current year
+        document.getElementById('currentYear').textContent =
+            new Date().getFullYear();
+
+        // Restore the saved language, if available
+        try {
+            const savedLanguage = localStorage.getItem('nextechLanguage');
+
+            if (savedLanguage) {
+                const savedCard = document.querySelector(
+                    `.language-card[data-language="${savedLanguage}"]`
+                );
+
+                if (savedCard) {
+                    selectLanguage(savedCard);
+                }
+            }
+        } catch (error) {
+            // The page remains usable when storage is unavailable.
+        }
+
+        // Select a language
+        function selectLanguage(card) {
+            languageCards.forEach((item) => {
+                item.classList.remove('selected');
+                item.setAttribute('aria-checked', 'false');
+            });
+
+            card.classList.add('selected');
+            card.setAttribute('aria-checked', 'true');
+
+            selectedLanguage = {
+                code: card.dataset.language,
+                name: card.dataset.name
+            };
+
+            continueButton.disabled = false;
+            errorMessage.textContent = '';
+        }
+
+        // Mouse, touch, and keyboard selection
+        languageCards.forEach((card) => {
+            card.addEventListener('click', () => {
+                selectLanguage(card);
+            });
+
+            card.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    selectLanguage(card);
+                }
+
+                if (event.key === 'ArrowRight' ||
+                    event.key === 'ArrowDown') {
+                    event.preventDefault();
+
+                    const cards = Array.from(languageCards);
+                    const index = cards.indexOf(card);
+                    cards[(index + 1) % cards.length].focus();
+                }
+
+                if (event.key === 'ArrowLeft' ||
+                    event.key === 'ArrowUp') {
+                    event.preventDefault();
+
+                    const cards = Array.from(languageCards);
+                    const index = cards.indexOf(card);
+                    cards[(index - 1 + cards.length) % cards.length].focus();
+                }
+            });
+        });
+
+        // Continue to the next page
+        continueButton.addEventListener('click', () => {
+            if (!selectedLanguage) {
+                errorMessage.textContent =
+                    'Please select a language to continue.';
+                return;
+            }
+
+            try {
+                localStorage.setItem(
+                    'nextechLanguage',
+                    selectedLanguage.code
+                );
+            } catch (error) {
+                // Continue even if local storage is unavailable.
+            }
+
+            // Replace this with your actual login/register page URL.
+            window.location.href =
+                'login.html?lang=' +
+                encodeURIComponent(selectedLanguage.code);
+        });
+    </script>
+ <script type="module" src="auth.js"></script>
+</body>
+</html>

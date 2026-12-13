@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siksha Sathi | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174c43;
+            --dark-green: #10382f;
+            --cream: #f7f7f2;
+            --gold: #c7a66a;
+            --muted: #77817b;
+            --border: #e3e6de;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: #202b27;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a { text-decoration: none; }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--green);
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            background: var(--green);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .brand-subtitle {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+        }
+
+        .language-select {
+            width: auto;
+            max-width: 145px;
+            font-size: 12px;
+            border-color: var(--border);
+        }
+
+        .profile-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e8eee8;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            min-height: calc(100vh - 79px);
+        }
+
+        .sidebar {
+            padding: 30px 18px;
+            background: white;
+            border-right: 1px solid var(--border);
+        }
+
+        .nav-heading {
+            padding: 0 12px;
+            margin-bottom: 13px;
+            color: #9aa39c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            color: #64716a;
+            font-size: 13px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: #eaf0ea;
+            color: var(--green);
+        }
+
+        .side-icon {
+            width: 23px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-note {
+            margin-top: 45px;
+            padding: 17px;
+            border-radius: 12px;
+            background: var(--cream);
+        }
+
+        .sidebar-note strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        .sidebar-note p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .main-content {
+            min-width: 0;
+            padding: 38px 38px 50px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .page-title {
+            margin: 10px 0 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .muted-text {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            margin-top: 27px;
+            padding: 32px;
+            border-radius: 18px;
+            color: white;
+            background: var(--green);
+        }
+
+        .hero-card::after {
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 290px;
+            height: 290px;
+            content: "";
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+                        0 0 0 70px rgba(255,255,255,.025);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+        }
+
+        .hero-label {
+            color: #e5c98e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+        }
+
+        .hero-card h2 {
+            margin: 14px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(27px, 3vw, 36px);
+            line-height: 1.3;
+        }
+
+        .hero-card p {
+            max-width: 430px;
+            color: #d6e3dc;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 12px 18px;
+            color: var(--green);
+            background: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero-button:hover {
+            color: var(--dark-green);
+            background: #f0eadb;
+        }
+
+        .section-heading {
+            margin: 36px 0 17px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .feature-card {
+            display: block;
+            height: 100%;
+            padding: 23px;
+            color: inherit;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: #b6c8bb;
+            box-shadow: 0 10px 25px rgba(23,76,67,.06);
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            border-radius: 13px;
+            background: #eaf0ea;
+            color: var(--green);
+            font-size: 23px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 9px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .feature-arrow {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--green);
+            font-size: 17px;
+        }
+
+        .info-panel {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-top: 25px;
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .info-icon {
+            display: grid;
+            flex-shrink: 0;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            background: #f3ecdc;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .info-panel h3 {
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .info-panel p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer a { color: var(--green); }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .modal-content {
+            border: 0;
+            border-radius: 16px;
+        }
+
+        .modal-header {
+            border-bottom-color: var(--border);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .modal-body {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 991px) {
+            .layout { grid-template-columns: 1fr; }
+
+            .sidebar {
+                display: none;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+                padding: 15px;
+            }
+
+            .sidebar.open { display: block; }
+
+            .sidebar-note { margin-top: 20px; }
+
+            .mobile-menu {
+                display: inline-block;
+                padding: 8px 12px;
+                color: var(--green);
+                background: white;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+            }
+
+            .main-content { padding: 28px 22px 40px; }
+        }
+
+        @media (max-width: 575px) {
+            .navbar { padding: 12px 0; }
+            .brand { font-size: 16px; }
+            .brand-icon { width: 38px; height: 38px; }
+            .main-content { padding: 25px 15px 35px; }
+            .hero-card { padding: 25px 20px; }
+            .feature-card { padding: 19px; }
+            .language-select { max-width: 112px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <nav class="navbar">
+        <div class="container-fluid px-3 px-lg-4">
+
+            <a href="dashboard.html" class="brand">
+                <span class="brand-icon">N</span>
+                <span>
+                   Siksha Sathi
+                    <span class="brand-subtitle">INNOVATION FOR ALL</span>
+                </span>
+            </a>
+           
+
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+                <select id="languageSelect"
+                        class="form-select language-select"
+                        aria-label="Choose language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="or">ଓଡ଼ିଆ</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="mr">मराठी</option>
+                </select>
+                <ul class="navbar-nav flex-row gap-2 gap-md-3">
+                    <li class="nav-item">
+                        <a href="opportunities.html" class="nav-link">opportunities</a>
+                    </li>
+                </ul>
+                <div class="profile-icon" aria-label="Guest profile"><a href="profile.html" id="profileLink">G</a></div>
+            </div>
+
+        </div>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <p class="nav-heading" data-i18n="menu">MAIN MENU</p>
+
+        <a href="#home" class="side-link active" data-section="home">
+            <span class="side-icon">⌂</span>
+            <span data-i18n="navHome">Dashboard</span>
+        </a>
+
+        <a href="#services" class="side-link" data-section="services">
+            <span class="side-icon">▦</span>
+            <span data-i18n="navServices">Services</span>
+        </a>
+
+        <a href="#resources" class="side-link" data-section="resources">
+            <span class="side-icon">▤</span>
+            <span data-i18n="navResources">Resources</span>
+        </a>
+
+        <a href="#help" class="side-link" data-section="help">
+            <span class="side-icon">?</span>
+            <span data-i18n="navHelp">Help & Support</span>
+        </a>
+
+        <div class="sidebar-note">
+            <strong data-i18n="sideNoteTitle">Made for everyone</strong>
+            <p data-i18n="sideNote">
+                Explore a digital experience designed around accessibility and inclusion.
+            </p>
+        </div>
+
+        <a href="index.html" class="side-link mt-4">
+            <span class="side-icon">↩</span>
+            <span data-i18n="changeLanguage">Change language</span>
+        </a>
+    </aside>
+
+    <main class="main-content" id="home">
+
+        <button class="mobile-menu mb-3" id="menuButton"
+                aria-expanded="false" data-i18n="menuButton">
+            ☰ Menu
+        </button>
+
+        <div class="eyebrow" data-i18n="eyebrow">
+            YOUR PERSONAL SPACE
+        </div>
+
+        <h1 class="page-title" data-i18n="pageTitle">
+            Welcome to Sikhya Sathi
+        </h1>
+
+        <p class="muted-text" data-i18n="pageDescription">
+            Discover tools, information and resources in your preferred language.
+        </p>
+
+        <section class="hero-card">
+            <div class="hero-content">
+                <div class="hero-label" data-i18n="heroLabel">
+                    A BETTER DIGITAL EXPERIENCE
+                </div>
+
+                <h2 data-i18n="heroTitle">
+                    Technology should work for everyone.
+                </h2>
+
+                <p data-i18n="heroText">
+                    Explore an accessible digital space where language
+                    is not a barrier to information and opportunity.
+                </p>
+
+                <a href="#services" class="hero-button">
+                    <span data-i18n="exploreButton">Explore services</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2 class="section-heading" data-i18n="servicesTitle">
+                Explore services
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-xl-4">
+                    <a href="#resources" class="feature-card"
+                       data-feature="information">
+                        <div class="feature-icon">⌕</div>
+                        <h3 data-i18n="feature1Title">Find information</h3>
+                        <p data-i18n="feature1Text">
+                            Discover useful information and resources in one place.
+                        </p>
+                        <span class="feature-arrow">→
+    <!-- Keep your existing Find information card content here --></span>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a href="#resources" class="feature-card"
+                       data-feature="learning">
+                        <div class="feature-icon">▤</div>
+                        <h3 data-i18n="feature2Title">Learning resources</h3>
+                        <p data-i18n="feature2Text">
+                            Access educational material and useful learning guides.
+                        </p>
+                        <span class="feature-arrow">→</span>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a href="#help" class="feature-card"
+                       data-feature="support">
+                        <div class="feature-icon">♡</div>
+                        <h3 data-i18n="feature3Title">Get assistance</h3>
+                        <p data-i18n="feature3Text">
+                            Find guidance to help you navigate the platform.
+                        </p>
+                        <span class="feature-arrow">→</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2 class="section-heading" data-i18n="resourcesTitle">
+                Resources for you
+            </h2>
+
+            <div class="info-panel">
+                <div class="info-icon">✳</div>
+                <div>
+                    <h3 data-i18n="resourceTitle">A more inclusive future</h3>
+                    <p data-i18n="resourceText">
+                        Explore how accessible design and language support
+                        can make digital services easier to use.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="help">
+            <h2 class="section-heading" data-i18n="helpTitle">
+                Need help?
+            </h2>
+
+            <div class="info-panel">
+                <div class="info-icon">?</div>
+                <div>
+                    <h3 data-i18n="helpCardTitle">We're here to help</h3>
+                    <p data-i18n="helpText">
+                        This is a prototype dashboard. Support and service
+                        integrations can be added as the project develops.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer d-flex flex-column flex-sm-row
+                       justify-content-between gap-2">
+            <span>© <span id="year"></span> Sikhya Sathi</span>
+            <a href="index.html" data-i18n="footerLink">
+                Return to language selection
+            </a>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Feature information modal -->
+<div class="modal fade" id="featureModal" tabindex="-1"
+     aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modalTitle">Information</h2>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-success"
+                        style="background:#174c43"
+                        data-bs-dismiss="modal"
+                        data-i18n="closeButton">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const translations = {
+    en: {
+        menu: "MAIN MENU",
+        navHome: "Dashboard",
+        navServices: "Services",
+        navResources: "Resources",
+        navHelp: "Help & Support",
+        sideNoteTitle: "Made for everyone",
+        sideNote: "Explore a digital experience designed around accessibility and inclusion.",
+        changeLanguage: "Change language",
+        menuButton: "☰ Menu",
+        eyebrow: "YOUR PERSONAL SPACE",
+        pageTitle: "Welcome to Nextech 2.0",
+        pageDescription: "Discover tools, information and resources in your preferred language.",
+        heroLabel: "A BETTER DIGITAL EXPERIENCE",
+        heroTitle: "Technology should work for everyone.",
+        heroText: "Explore an accessible digital space where language is not a barrier to information and opportunity.",
+        exploreButton: "Explore services",
+        servicesTitle: "Explore services",
+        feature1Title: "Find information",
+        feature1Text: "Discover useful information and resources in one place.",
+        feature2Title: "Learning resources",
+        feature2Text: "Access educational material and useful learning guides.",
+        feature3Title: "Get assistance",
+        feature3Text: "Find guidance to help you navigate the platform.",
+        resourcesTitle: "Resources for you",
+        resourceTitle: "A more inclusive future",
+        resourceText: "Explore how accessible design and language support can make digital services easier to use.",
+        helpTitle: "Need help?",
+        helpCardTitle: "We're here to help",
+        helpText: "This is a prototype dashboard. Support and service integrations can be added as the project develops.",
+        footerLink: "Return to language selection",
+        closeButton: "Close",
+        modalInfo: "This feature is part of the Nextech 2.0 prototype. Relevant content and service integrations can be connected in the next development stage.",
+        modalTitles: ["Find information", "Learning resources", "Get assistance"]
+    },
+
+    hi: {
+        menu: "मुख्य मेनू",
+        navHome: "डैशबोर्ड",
+        navServices: "सेवाएँ",
+        navResources: "संसाधन",
+        navHelp: "सहायता",
+        sideNoteTitle: "सबके लिए बनाया गया",
+        sideNote: "सुलभता और समावेशन पर आधारित डिजिटल अनुभव देखें।",
+        changeLanguage: "भाषा बदलें",
+        menuButton: "☰ मेनू",
+        eyebrow: "आपकी व्यक्तिगत जगह",
+        pageTitle: "Nextech 2.0 में आपका स्वागत है",
+        pageDescription: "अपनी पसंदीदा भाषा में जानकारी और संसाधन पाएँ।",
+        heroLabel: "एक बेहतर डिजिटल अनुभव",
+        heroTitle: "तकनीक सबके लिए होनी चाहिए।",
+        heroText: "ऐसे सुलभ डिजिटल मंच का अनुभव करें जहाँ भाषा जानकारी और अवसरों में बाधा न बने।",
+        exploreButton: "सेवाएँ देखें",
+        servicesTitle: "सेवाएँ देखें",
+        feature1Title: "जानकारी खोजें",
+        feature1Text: "उपयोगी जानकारी और संसाधन एक जगह पाएँ।",
+        feature2Title: "सीखने के संसाधन",
+        feature2Text: "शैक्षिक सामग्री और उपयोगी मार्गदर्शिकाएँ पाएँ।",
+        feature3Title: "सहायता पाएँ",
+        feature3Text: "प्लेटफ़ॉर्म इस्तेमाल करने के लिए मार्गदर्शन पाएँ।",
+        resourcesTitle: "आपके लिए संसाधन",
+        resourceTitle: "एक अधिक समावेशी भविष्य",
+        resourceText: "जानें कि सुलभ डिज़ाइन और भाषा सहायता डिजिटल सेवाओं को आसान कैसे बनाते हैं।",
+        helpTitle: "मदद चाहिए?",
+        helpCardTitle: "हम मदद के लिए यहाँ हैं",
+        helpText: "यह एक डैशबोर्ड प्रोटोटाइप है। आगे चलकर इसमें सहायता और सेवाएँ जोड़ी जा सकती हैं।",
+        footerLink: "भाषा चयन पर वापस जाएँ",
+        closeButton: "बंद करें",
+        modalInfo: "यह सुविधा Nextech 2.0 प्रोटोटाइप का हिस्सा है। आगे के विकास में संबंधित सामग्री और सेवाएँ जोड़ी जा सकती हैं।",
+        modalTitles: ["जानकारी खोजें", "सीखने के संसाधन", "सहायता पाएँ"]
+    },
+
+    or: {
+        menu: "ମୁଖ୍ୟ ମେନୁ",
+        navHome: "ଡ୍ୟାସବୋର୍ଡ",
+        navServices: "ସେବା",
+        navResources: "ସମ୍ବଳ",
+        navHelp: "ସହାୟତା",
+        sideNoteTitle: "ସମସ୍ତଙ୍କ ପାଇଁ",
+        sideNote: "ସୁଗମତା ଓ ସମାବେଶ ଉପରେ ଆଧାରିତ ଡିଜିଟାଲ୍ ଅନୁଭୂତି ଦେଖନ୍ତୁ।",
+        changeLanguage: "ଭାଷା ବଦଳାନ୍ତୁ",
+        menuButton: "☰ ମେନୁ",
+        eyebrow: "ଆପଣଙ୍କ ବ୍ୟକ୍ତିଗତ ସ୍ଥାନ",
+        pageTitle: "Nextech 2.0 କୁ ସ୍ୱାଗତ",
+        pageDescription: "ଆପଣଙ୍କ ପସନ୍ଦର ଭାଷାରେ ସୂଚନା ଓ ସମ୍ବଳ ଖୋଜନ୍ତୁ।",
+        heroLabel: "ଏକ ଉନ୍ନତ ଡିଜିଟାଲ୍ ଅନୁଭୂତି",
+        heroTitle: "ପ୍ରଯୁକ୍ତି ସମସ୍ତଙ୍କ ପାଇଁ ହେବା ଉଚିତ।",
+        heroText: "ଏପରି ଏକ ଡିଜିଟାଲ୍ ମଞ୍ଚ ଯେଉଁଠାରେ ଭାଷା ସୂଚନା ଓ ସୁଯୋଗରେ ବାଧା ହୁଏ ନାହିଁ।",
+        exploreButton: "ସେବା ଦେଖନ୍ତୁ",
+        servicesTitle: "ସେବା ଦେଖନ୍ତୁ",
+        feature1Title: "ସୂଚନା ଖୋଜନ୍ତୁ",
+        feature1Text: "ଉପଯୋଗୀ ସୂଚନା ଓ ସମ୍ବଳ ଗୋଟିଏ ସ୍ଥାନରେ ପାଆନ୍ତୁ।",
+        feature2Title: "ଶିକ୍ଷା ସମ୍ବଳ",
+        feature2Text: "ଶିକ୍ଷା ସାମଗ୍ରୀ ଓ ଉପଯୋଗୀ ମାର୍ଗଦର୍ଶିକା ପାଆନ୍ତୁ।",
+        feature3Title: "ସହାୟତା ପାଆନ୍ତୁ",
+        feature3Text: "ଏହି ପ୍ଲାଟଫର୍ମ ବ୍ୟବହାର କରିବାରେ ମାର୍ଗଦର୍ଶନ ପାଆନ୍ତୁ।",
+        resourcesTitle: "ଆପଣଙ୍କ ପାଇଁ ସମ୍ବଳ",
+        resourceTitle: "ଏକ ଅଧିକ ସମାବେଶୀ ଭବିଷ୍ୟତ",
+        resourceText: "ସୁଗମ ଡିଜାଇନ୍ ଓ ଭାଷା ସହାୟତା ଡିଜିଟାଲ୍ ସେବାକୁ କିପରି ସହଜ କରେ ଜାଣନ୍ତୁ।",
+        helpTitle: "ସହାୟତା ଦରକାର କି?",
+        helpCardTitle: "ଆମେ ସାହାଯ୍ୟ ପାଇଁ ଅଛୁ",
+        helpText: "ଏହା ଏକ ଡ୍ୟାସବୋର୍ଡ ପ୍ରୋଟୋଟାଇପ୍। ପରେ ଏଥିରେ ସହାୟତା ଓ ସେବା ଯୋଡ଼ାଯାଇପାରିବ।",
+        footerLink: "ଭାଷା ଚୟନକୁ ଫେରନ୍ତୁ",
+        closeButton: "ବନ୍ଦ କରନ୍ତୁ",
+        modalInfo: "ଏହି ବୈଶିଷ୍ଟ୍ୟ Nextech 2.0 ପ୍ରୋଟୋଟାଇପର ଅଂଶ। ପରବର୍ତ୍ତୀ ପର୍ଯ୍ୟାୟରେ ଏଥିରେ ସମ୍ବନ୍ଧିତ ସୂଚନା ଓ ସେବା ଯୋଡ଼ାଯାଇପାରିବ।",
+        modalTitles: ["ସୂଚନା ଖୋଜନ୍ତୁ", "ଶିକ୍ଷା ସମ୍ବଳ", "ସହାୟତା ପାଆନ୍ତୁ"]
+    },
+
+    bn: {
+        menu: "প্রধান মেনু",
+        navHome: "ড্যাশবোর্ড",
+        navServices: "পরিষেবা",
+        navResources: "সম্পদ",
+        navHelp: "সহায়তা",
+        sideNoteTitle: "সবার জন্য তৈরি",
+        sideNote: "অন্তর্ভুক্তিমূলক ও সহজে ব্যবহারযোগ্য ডিজিটাল অভিজ্ঞতা দেখুন।",
+        changeLanguage: "ভাষা পরিবর্তন",
+        menuButton: "☰ মেনু",
+        eyebrow: "আপনার নিজস্ব স্থান",
+        pageTitle: "Nextech 2.0-তে স্বাগতম",
+        pageDescription: "আপনার পছন্দের ভাষায় তথ্য ও সম্পদ খুঁজুন।",
+        heroLabel: "আরও ভালো ডিজিটাল অভিজ্ঞতা",
+        heroTitle: "প্রযুক্তি সবার জন্য হওয়া উচিত।",
+        heroText: "এমন একটি ডিজিটাল পরিবেশ যেখানে ভাষা তথ্য ও সুযোগের পথে বাধা নয়।",
+        exploreButton: "পরিষেবা দেখুন",
+        servicesTitle: "পরিষেবা দেখুন",
+        feature1Title: "তথ্য খুঁজুন",
+        feature1Text: "প্রয়োজনীয় তথ্য ও সম্পদ এক জায়গায় পান।",
+        feature2Title: "শিক্ষার উপকরণ",
+        feature2Text: "শিক্ষামূলক উপকরণ ও সহায়ক নির্দেশিকা ব্যবহার করুন।",
+        feature3Title: "সহায়তা পান",
+        feature3Text: "প্ল্যাটফর্ম ব্যবহারের নির্দেশিকা পান।",
+        resourcesTitle: "আপনার জন্য সম্পদ",
+        resourceTitle: "আরও অন্তর্ভুক্তিমূলক ভবিষ্যৎ",
+        resourceText: "সহজ নকশা ও ভাষার সহায়তা কীভাবে ডিজিটাল পরিষেবা সহজ করে তা জানুন।",
+        helpTitle: "সাহায্য প্রয়োজন?",
+        helpCardTitle: "আমরা সাহায্য করতে প্রস্তুত",
+        helpText: "এটি একটি ড্যাশবোর্ড প্রোটোটাইপ। পরে এখানে সহায়তা ও পরিষেবা যুক্ত করা যাবে।",
+        footerLink: "ভাষা নির্বাচনে ফিরে যান",
+        closeButton: "বন্ধ করুন",
+        modalInfo: "এই সুবিধাটি Nextech 2.0 প্রোটোটাইপের অংশ। পরবর্তী পর্যায়ে প্রাসঙ্গিক তথ্য ও পরিষেবা যুক্ত করা যাবে।",
+        modalTitles: ["তথ্য খুঁজুন", "শিক্ষার উপকরণ", "সহায়তা পান"]
+    },
+
+    ta: {
+        menu: "முதன்மை பட்டி",
+        navHome: "முகப்புப் பலகை",
+        navServices: "சேவைகள்",
+        navResources: "வளங்கள்",
+        navHelp: "உதவி",
+        sideNoteTitle: "அனைவருக்காக",
+        sideNote: "அணுகல்தன்மை மற்றும் உள்ளடக்கத்தை மையமாகக் கொண்ட டிஜிட்டல் அனுபவத்தைப் பாருங்கள்.",
+        changeLanguage: "மொழியை மாற்று",
+        menuButton: "☰ பட்டி",
+        eyebrow: "உங்களுக்கான இடம்",
+        pageTitle: "Nextech 2.0-க்கு வரவேற்கிறோம்",
+        pageDescription: "உங்கள் விருப்ப மொழியில் தகவல்களையும் வளங்களையும் கண்டறியுங்கள்.",
+        heroLabel: "சிறந்த டிஜிட்டல் அனுபவம்",
+        heroTitle: "தொழில்நுட்பம் அனைவருக்கும் பயன்பட வேண்டும்.",
+        heroText: "மொழி தகவலுக்கும் வாய்ப்புகளுக்கும் தடையாக இல்லாத டிஜிட்டல் தளத்தை ஆராயுங்கள்.",
+        exploreButton: "சேவைகளைப் பாருங்கள்",
+        servicesTitle: "சேவைகளை ஆராயுங்கள்",
+        feature1Title: "தகவலைத் தேடுங்கள்",
+        feature1Text: "பயனுள்ள தகவல்களையும் வளங்களையும் ஒரே இடத்தில் காணுங்கள்.",
+        feature2Title: "கற்றல் வளங்கள்",
+        feature2Text: "கல்விப் பொருட்களையும் வழிகாட்டிகளையும் அணுகுங்கள்.",
+        feature3Title: "உதவி பெறுங்கள்",
+        feature3Text: "தளத்தைப் பயன்படுத்துவதற்கான வழிகாட்டுதலைப் பெறுங்கள்.",
+        resourcesTitle: "உங்களுக்கான வளங்கள்",
+        resourceTitle: "மேலும் உள்ளடக்கிய எதிர்காலம்",
+        resourceText: "அணுகக்கூடிய வடிவமைப்பும் மொழி ஆதரவும் டிஜிட்டல் சேவைகளை எளிதாக்குகின்றன.",
+        helpTitle: "உதவி வேண்டுமா?",
+        helpCardTitle: "உதவ நாங்கள் இருக்கிறோம்",
+        helpText: "இது ஒரு டாஷ்போர்டு மாதிரி. பின்னர் உதவி மற்றும் சேவைகளை இணைக்கலாம்.",
+        footerLink: "மொழித் தேர்வுக்குத் திரும்பு",
+        closeButton: "மூடு",
+        modalInfo: "இந்த அம்சம் Nextech 2.0 மாதிரியின் ஒரு பகுதி. அடுத்த கட்டத்தில் தொடர்புடைய தகவல்களையும் சேவைகளையும் இணைக்கலாம்.",
+        modalTitles: ["தகவலைத் தேடுங்கள்", "கற்றல் வளங்கள்", "உதவி பெறுங்கள்"]
+    },
+
+    te: {
+        menu: "ప్రధాన మెనూ",
+        navHome: "డాష్‌బోర్డ్",
+        navServices: "సేవలు",
+        navResources: "వనరులు",
+        navHelp: "సహాయం",
+        sideNoteTitle: "అందరి కోసం",
+        sideNote: "అందుబాటు మరియు సమానత్వాన్ని దృష్టిలో ఉంచిన డిజిటల్ అనుభవాన్ని చూడండి.",
+        changeLanguage: "భాష మార్చండి",
+        menuButton: "☰ మెనూ",
+        eyebrow: "మీ వ్యక్తిగత స్థలం",
+        pageTitle: "Nextech 2.0 కి స్వాగతం",
+        pageDescription: "మీకు నచ్చిన భాషలో సమాచారం మరియు వనరులను కనుగొనండి.",
+        heroLabel: "మెరుగైన డిజిటల్ అనుభవం",
+        heroTitle: "సాంకేతికత అందరికీ ఉపయోగపడాలి.",
+        heroText: "భాష సమాచారం మరియు అవకాశాలకు అడ్డంకి కాని డిజిటల్ వేదికను అన్వేషించండి.",
+        exploreButton: "సేవలను చూడండి",
+        servicesTitle: "సేవలను అన్వేషించండి",
+        feature1Title: "సమాచారం కనుగొనండి",
+        feature1Text: "ఉపయోగకరమైన సమాచారం మరియు వనరులను ఒకేచోట పొందండి.",
+        feature2Title: "అభ్యాస వనరులు",
+        feature2Text: "విద్యా విషయాలు మరియు ఉపయోగకరమైన మార్గదర్శకాలను పొందండి.",
+        feature3Title: "సహాయం పొందండి",
+        feature3Text: "ఈ వేదికను ఉపయోగించడానికి మార్గదర్శకత్వం పొందండి.",
+        resourcesTitle: "మీ కోసం వనరులు",
+        resourceTitle: "మరింత సమగ్ర భవిష్యత్తు",
+        resourceText: "అందుబాటు డిజైన్ మరియు భాషా సహాయం డిజిటల్ సేవలను సులభతరం చేస్తాయి.",
+        helpTitle: "సహాయం కావాలా?",
+        helpCardTitle: "సహాయం చేయడానికి మేమున్నాం",
+        helpText: "ఇది డాష్‌బోర్డ్ నమూనా. తరువాత సహాయ సేవలను జోడించవచ్చు.",
+        footerLink: "భాష ఎంపికకు తిరిగి వెళ్లండి",
+        closeButton: "మూసివేయి",
+        modalInfo: "ఈ ఫీచర్ Nextech 2.0 నమూనాలో భాగం. తదుపరి దశలో సంబంధిత సమాచారం మరియు సేవలను జోడించవచ్చు.",
+        modalTitles: ["సమాచారం కనుగొనండి", "అభ్యాస వనరులు", "సహాయం పొందండి"]
+    },
+
+    mr: {
+        menu: "मुख्य मेनू",
+        navHome: "डॅशबोर्ड",
+        navServices: "सेवा",
+        navResources: "संसाधने",
+        navHelp: "मदत",
+        sideNoteTitle: "सर्वांसाठी",
+        sideNote: "सुलभता आणि समावेशावर आधारित डिजिटल अनुभव पाहा.",
+        changeLanguage: "भाषा बदला",
+        menuButton: "☰ मेनू",
+        eyebrow: "तुमची वैयक्तिक जागा",
+        pageTitle: "Nextech 2.0 मध्ये आपले स्वागत आहे",
+        pageDescription: "तुमच्या पसंतीच्या भाषेत माहिती आणि संसाधने शोधा.",
+        heroLabel: "अधिक चांगला डिजिटल अनुभव",
+        heroTitle: "तंत्रज्ञान सर्वांसाठी असावे.",
+        heroText: "जिथे भाषा माहिती आणि संधींसाठी अडथळा ठरत नाही असा डिजिटल अनुभव घ्या.",
+        exploreButton: "सेवा पाहा",
+        servicesTitle: "सेवा पाहा",
+        feature1Title: "माहिती शोधा",
+        feature1Text: "उपयुक्त माहिती आणि संसाधने एकाच ठिकाणी मिळवा.",
+        feature2Title: "शिकण्याची साधने",
+        feature2Text: "शैक्षणिक साहित्य आणि उपयुक्त मार्गदर्शिका मिळवा.",
+        feature3Title: "मदत मिळवा",
+        feature3Text: "प्लॅटफॉर्म वापरण्यासाठी मार्गदर्शन मिळवा.",
+        resourcesTitle: "तुमच्यासाठी संसाधने",
+        resourceTitle: "अधिक समावेशक भविष्य",
+        resourceText: "सुलभ डिझाइन आणि भाषेचा आधार डिजिटल सेवा सोप्या कशा करतात ते जाणून घ्या.",
+        helpTitle: "मदत हवी आहे?",
+        helpCardTitle: "आम्ही मदतीसाठी आहोत",
+        helpText: "हा डॅशबोर्डचा नमुना आहे. पुढे मदत आणि सेवा जोडता येतील.",
+        footerLink: "भाषा निवडीकडे परत जा",
+        closeButton: "बंद करा",
+        modalInfo: "हे वैशिष्ट्य Nextech 2.0 नमुन्याचा भाग आहे. पुढील टप्प्यात संबंधित माहिती आणि सेवा जोडता येतील.",
+        modalTitles: ["माहिती शोधा", "शिकण्याची साधने", "मदत मिळवा"]
+    },
+
+    kxu: {
+        menu: "MAIN MENU",
+        navHome: "Dashboard",
+        navServices: "Services",
+        navResources: "Resources",
+        navHelp: "Help & Support",
+        sideNoteTitle: "Made for everyone",
+        sideNote: "Explore a digital experience designed around accessibility and inclusion.",
+        changeLanguage: "Change language",
+        menuButton: "☰ Menu",
+        eyebrow: "YOUR PERSONAL SPACE",
+        pageTitle: "Welcome to Nextech 2.0",
+        pageDescription: "Discover tools, information and resources in your preferred language.",
+        heroLabel: "A BETTER DIGITAL EXPERIENCE",
+        heroTitle: "Technology should work for everyone.",
+        heroText: "Explore an accessible digital space where language is not a barrier to information and opportunity.",
+        exploreButton: "Explore services",
+        servicesTitle: "Explore services",
+        feature1Title: "Find information",
+        feature1Text: "Discover useful information and resources in one place.",
+        feature2Title: "Learning resources",
+        feature2Text: "Access educational material and useful learning guides.",
+        feature3Title: "Get assistance",
+        feature3Text: "Find guidance to help you navigate the platform.",
+        resourcesTitle: "Resources for you",
+        resourceTitle: "A more inclusive future",
+        resourceText: "Explore how accessible design and language support can make digital services easier to use.",
+        helpTitle: "Need help?",
+        helpCardTitle: "We're here to help",
+        helpText: "This is a prototype dashboard. Support and service integrations can be added as the project develops.",
+        footerLink: "Return to language selection",
+        closeButton: "Close",
+        modalInfo: "This feature is part of the Nextech 2.0 prototype. Relevant content and service integrations can be connected in the next development stage.",
+        modalTitles: ["Find information", "Learning resources", "Get assistance"]
+    }
+};
+
+const languageSelect = document.getElementById("languageSelect");
+const sidebar = document.getElementById("sidebar");
+const menuButton = document.getElementById("menuButton");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function applyLanguage(code) {
+    const language = translations[code] ? code : "en";
+    const dictionary = translations[language];
+
+    document.documentElement.lang = language === "kxu" ? "en" : language;
+    languageSelect.value = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+
+        if (dictionary[key] !== undefined) {
+            element.textContent = dictionary[key];
+        } else if (translations.en[key] !== undefined) {
+            element.textContent = translations.en[key];
+        }
+    });
+
+    try {
+        localStorage.setItem("nextechLanguage", language);
+    } catch (error) {
+        // Continue without local storage.
+    }
+
+    return language;
+}
+
+const params = new URLSearchParams(window.location.search);
+let initialLanguage = params.get("lang");
+
+if (!translations[initialLanguage]) {
+    try {
+        initialLanguage = localStorage.getItem("nextechLanguage");
+    } catch (error) {
+        initialLanguage = "en";
+    }
+}
+
+let currentLanguage = applyLanguage(initialLanguage || "en");
+
+languageSelect.addEventListener("change", () => {
+    currentLanguage = applyLanguage(languageSelect.value);
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", currentLanguage);
+    history.replaceState(null, "", url);
+});
+
+menuButton.addEventListener("click", () => {
+    const isOpen = sidebar.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".side-link[data-section]").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".side-link").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+        if (window.innerWidth <= 991) {
+            sidebar.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+
+const modal = new bootstrap.Modal(document.getElementById("featureModal"));
+
+document.querySelectorAll("[data-feature]").forEach(card => {
+    card.addEventListener("click", event => {
+        event.preventDefault();
+
+        const index = {
+            information: 0,
+            learning: 1,
+            support: 2
+        }[card.dataset.feature];
+
+        const dictionary = translations[currentLanguage] || translations.en;
+        const english = translations.en;
+
+        document.getElementById("modalTitle").textContent =
+            (dictionary.modalTitles || english.modalTitles)[index];
+
+        document.getElementById("modalBody").textContent =
+            dictionary.modalInfo || english.modalInfo;
+
+        modal.show();
+    });
+});
+</script>
+ <script type="module" src="auth.js"></script>
+</body>
+</html>

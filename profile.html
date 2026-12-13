@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sikhya Sathi | My Profile</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --green: #174c3c;
+      --green-dark: #10382c;
+      --green-light: #e8f0e9;
+      --cream: #f8f6ef;
+      --gold: #c6a45b;
+      --text: #27372f;
+      --muted: #718078;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    .navbar {
+      background: var(--green);
+      padding: 15px 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #fff !important;
+    }
+
+    .brand-dot {
+      color: var(--gold);
+    }
+
+    .navbar .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      margin-left: 15px;
+      font-size: 14px;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      color: #fff;
+    }
+
+    .page-heading {
+      margin: 36px 0 24px;
+    }
+
+    .page-heading h1 {
+      font-family: "Playfair Display", serif;
+      color: var(--green);
+      font-weight: 700;
+      font-size: clamp(29px, 4vw, 38px);
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .profile-card,
+    .details-card {
+      background: var(--white);
+      border: 1px solid #e8e8de;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(24, 54, 39, 0.06);
+      height: 100%;
+    }
+
+    .profile-card {
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--green-light);
+      color: var(--green);
+      border: 4px solid #d5e4d8;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .profile-card h2 {
+      font-size: 21px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-email {
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .language-pill {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green);
+      border-radius: 50px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .profile-note {
+      border-top: 1px solid #ededE5;
+      margin-top: 25px;
+      padding-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .details-card {
+      padding: 28px;
+    }
+
+    .details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #eaece5;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .details-header h2 {
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #43554a;
+      margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+      border: 1px solid #dfe4dc;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 14px;
+      background-color: #fff;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23, 76, 60, 0.1);
+    }
+
+    .form-control:disabled,
+    .form-control[readonly] {
+      background: #f3f5f1;
+      color: #68766d;
+    }
+
+    .view-value {
+      font-size: 14px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .info-row {
+      padding: 15px 0;
+      border-bottom: 1px solid #eff0e9;
+    }
+
+    .info-row:last-child {
+      border-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .btn-main {
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      padding: 10px 19px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-main:hover {
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    .btn-outline-main {
+      background: #fff;
+      color: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      padding: 10px 19px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-outline-main:hover {
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .status-message {
+      display: none;
+      font-size: 13px;
+      padding: 12px 15px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-message.success {
+      display: block;
+      color: #175c38;
+      background: #e8f5ec;
+      border: 1px solid #c8e7d1;
+    }
+
+    .status-message.error {
+      display: block;
+      color: #8b2635;
+      background: #fff0f0;
+      border: 1px solid #f0cccc;
+    }
+
+    .status-message.info {
+      display: block;
+      color: #174c3c;
+      background: #eaf1ed;
+      border: 1px solid #d1e1d7;
+    }
+
+    .bottom-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 28px 10px;
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: #e8eee9;
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 767px) {
+      .page-heading {
+        margin-top: 26px;
+      }
+
+      .details-card {
+        padding: 21px;
+      }
+
+      .navbar .nav-link {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="dashboard.html">
+        Siksha Sathi<span class="brand-dot">.</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" id="dashboardLink" href="dashboard.html">
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="profile.html">My Profile</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0"
+              id="logoutBtn" type="button">
+              Logout
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container pb-3">
+
+    <div class="page-heading">
+      <h1>My Profile</h1>
+      <p>View and manage your personal information.</p>
+    </div>
+
+    <div id="statusMessage" class="status-message" role="status"
+      aria-live="polite"></div>
+
+    <div id="loadingMessage" class="text-center py-5">
+      <div class="spinner-border" style="color: var(--green)" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-3 text-secondary">Loading your profile...</p>
+    </div>
+
+    <div id="profileContent" class="row g-4 d-none">
+
+      <!-- Left: Profile Summary -->
+      <div class="col-lg-4">
+        <section class="profile-card">
+          <div class="avatar" id="avatar">U</div>
+
+          <h2 id="displayName">User</h2>
+          <p class="profile-email mb-2" id="displayEmail"></p>
+
+          <span class="language-pill" id="displayLanguage">
+            English
+          </span>
+
+          <div class="profile-note">
+            <strong>Welcome to Siksha Sathi</strong>
+            <br>
+            Your learning journey, your language, your profile.
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Details -->
+      <div class="col-lg-8">
+        <section class="details-card">
+
+          <div class="details-header">
+            <h2>Personal Information</h2>
+            <button id="editBtn" type="button" class="btn btn-outline-main">
+              Edit Profile
+            </button>
+          </div>
+
+          <!-- Read-only profile view -->
+          <div id="profileView">
+            <div class="info-row">
+              <div class="info-label">Full Name</div>
+              <div class="view-value" id="viewName">—</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Email Address</div>
+              <div class="view-value" id="viewEmail">—</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Phone Number</div>
+              <div class="view-value" id="viewPhone">Not provided</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Location</div>
+              <div class="view-value" id="viewLocation">Not provided</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Preferred Language</div>
+              <div class="view-value" id="viewLanguage">English</div>
+            </div>
+          </div>
+
+          <!-- Edit form -->
+          <form id="profileForm" class="d-none">
+
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="fullName"
+                maxlength="100"
+                required
+                autocomplete="name"
+                placeholder="Enter your full name"
+              >
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                readonly
+                autocomplete="email"
+              >
+              <div class="form-text">
+                Email is managed by your login account.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="phone"
+                maxlength="25"
+                autocomplete="tel"
+                placeholder="Enter your phone number"
+              >
+            </div>
+
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                type="text"
+                class="form-control"
+                id="location"
+                maxlength="150"
+                autocomplete="address-level2"
+                placeholder="Enter your city or village"
+              >
+            </div>
+
+            <div class="mb-4">
+              <label for="language" class="form-label">
+                Preferred Language
+              </label>
+              <select id="language" class="form-select" required>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="mr">मराठी (Marathi)</option>
+              </select>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button id="saveBtn" type="submit" class="btn-main">
+                Save Changes
+              </button>
+              <button id="cancelBtn" type="button" class="btn-outline-main">
+                Cancel
+              </button>
+            </div>
+          </form>
+
+        </section>
+      </div>
+    </div>
+
+    <p class="bottom-note">
+      Your profile information helps personalize your learning experience.
+    </p>
+  </main>
+
+  <footer>
+    © 2026 Siksha Sathi | Nextech 2.0 Hackathon
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase profile logic -->
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    const loadingMessage = $("loadingMessage");
+    const profileContent = $("profileContent");
+    const statusMessage = $("statusMessage");
+    const profileView = $("profileView");
+    const profileForm = $("profileForm");
+    const editBtn = $("editBtn");
+    const saveBtn = $("saveBtn");
+    const cancelBtn = $("cancelBtn");
+    const logoutBtn = $("logoutBtn");
+
+    let currentUser = null;
+    let savedProfile = null;
+    let isEditing = false;
+
+    const languageNames = {
+      en: "English",
+      hi: "हिन्दी (Hindi)",
+      or: "ଓଡ଼ିଆ (Odia)",
+      kxu: "Kui",
+      bn: "বাংলা (Bengali)",
+      ta: "தமிழ் (Tamil)",
+      te: "తెలుగు (Telugu)",
+      mr: "मराठी (Marathi)"
+    };
+
+    function showMessage(message, type = "info") {
+      statusMessage.textContent = message;
+      statusMessage.className = "status-message " + type;
+    }
+
+    function clearMessage() {
+      statusMessage.textContent = "";
+      statusMessage.className = "status-message";
+    }
+
+    function normalizeLanguage(value) {
+      const allowed = Object.keys(languageNames);
+      return allowed.includes(value) ? value : "en";
+    }
+
+    function displayText(value, fallback = "Not provided") {
+      return typeof value === "string" && value.trim()
+        ? value.trim()
+        : fallback;
+    }
+
+    function renderProfile(profile) {
+      const name = displayText(profile.fullName, "User");
+      const email = displayText(profile.email, "");
+      const phone = displayText(profile.phone);
+      const location = displayText(profile.location);
+      const language = normalizeLanguage(profile.preferredLanguage);
+
+      $("displayName").textContent = name;
+      $("displayEmail").textContent = email;
+      $("avatar").textContent = name.charAt(0).toUpperCase() || "U";
+      $("displayLanguage").textContent = languageNames[language];
+
+      $("viewName").textContent = name;
+      $("viewEmail").textContent = email;
+      $("viewPhone").textContent = phone;
+      $("viewLocation").textContent = location;
+      $("viewLanguage").textContent = languageNames[language];
+
+      $("fullName").value = profile.fullName || "";
+      $("email").value = email;
+      $("phone").value = profile.phone || "";
+      $("location").value = profile.location || "";
+      $("language").value = language;
+
+      $("dashboardLink").href =
+        "dashboard.html?lang=" + encodeURIComponent(language);
+    }
+
+    function setEditing(enabled) {
+      isEditing = enabled;
+      profileView.classList.toggle("d-none", enabled);
+      profileForm.classList.toggle("d-none", !enabled);
+      editBtn.classList.toggle("d-none", enabled);
+
+      if (enabled && savedProfile) {
+        renderProfile(savedProfile);
+        $("fullName").focus();
+      }
+    }
+
+    async function loadProfile(user) {
+      currentUser = user;
+      loadingMessage.classList.remove("d-none");
+      profileContent.classList.add("d-none");
+      clearMessage();
+
+      try {
+        const profileRef = doc(db, "profiles", user.uid);
+        const profileSnapshot = await getDoc(profileRef);
+
+        let profileData = {};
+
+        if (profileSnapshot.exists()) {
+          profileData = profileSnapshot.data();
+        }
+
+        // Firebase Auth is the source of truth for account email.
+        const profile = {
+          uid: user.uid,
+          fullName: profileData.fullName || user.displayName || "",
+          email: user.email || profileData.email || "",
+          phone: profileData.phone || "",
+          location: profileData.location || "",
+          preferredLanguage: normalizeLanguage(
+            profileData.preferredLanguage ||
+            localStorage.getItem("nextechLanguage") ||
+            "en"
+          )
+        };
+
+        // Create a profile document if it doesn't exist, or fill
+        // missing fields without deleting existing profile details.
+        await setDoc(profileRef, {
+          uid: user.uid,
+          fullName: profile.fullName,
+          email: profile.email,
+          phone: profile.phone,
+          location: profile.location,
+          preferredLanguage: profile.preferredLanguage,
+          updatedAt: serverTimestamp(),
+          ...(!profileSnapshot.exists()
+            ? { createdAt: serverTimestamp() }
+            : {})
+        }, { merge: true });
+
+        savedProfile = { ...profile };
+        renderProfile(savedProfile);
+
+        loadingMessage.classList.add("d-none");
+        profileContent.classList.remove("d-none");
+        setEditing(false);
+
+      } catch (error) {
+        console.error("Profile loading error:", error);
+
+        loadingMessage.classList.add("d-none");
+        profileContent.classList.remove("d-none");
+
+        showMessage(
+          "Could not load your profile from Firebase. Check your Firestore setup and security rules, then reload. Details: " +
+          error.message,
+          "error"
+        );
+      }
+    }
+
+    editBtn.addEventListener("click", () => {
+      clearMessage();
+      setEditing(true);
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      if (savedProfile) {
+        renderProfile(savedProfile);
+      }
+
+      setEditing(false);
+      clearMessage();
+    });
+
+    profileForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!currentUser || !savedProfile || !isEditing) {
+        showMessage("Please wait until your profile has loaded.", "error");
+        return;
+      }
+
+      const fullName = $("fullName").value.trim();
+      const phone = $("phone").value.trim();
+      const location = $("location").value.trim();
+      const preferredLanguage = normalizeLanguage($("language").value);
+
+      if (!fullName) {
+        showMessage("Please enter your full name.", "error");
+        $("fullName").focus();
+        return;
+      }
+
+      const updatedProfile = {
+        uid: currentUser.uid,
+        fullName,
+        email: currentUser.email || savedProfile.email || "",
+        phone,
+        location,
+        preferredLanguage,
+        updatedAt: serverTimestamp()
+      };
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+
+      try {
+        const profileRef = doc(db, "profiles", currentUser.uid);
+
+        await setDoc(profileRef, updatedProfile, { merge: true });
+
+        // Keep a local compatibility copy for older pages.
+        savedProfile = {
+          uid: currentUser.uid,
+          fullName,
+          email: updatedProfile.email,
+          phone,
+          location,
+          preferredLanguage
+        };
+
+        localStorage.setItem("nextechLanguage", preferredLanguage);
+
+        localStorage.setItem("nextechProfile", JSON.stringify({
+          name: fullName,
+          email: updatedProfile.email,
+          phone,
+          location,
+          language: preferredLanguage
+        }));
+
+        renderProfile(savedProfile);
+        setEditing(false);
+        showMessage("Your profile has been saved successfully!", "success");
+
+      } catch (error) {
+        console.error("Profile save error:", error);
+
+        showMessage(
+          "Could not save your profile. Check your internet connection and Firestore rules. Details: " +
+          error.message,
+          "error"
+        );
+
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Changes";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      logoutBtn.disabled = true;
+
+      try {
+        await signOut(auth);
+        window.location.href = "login.html";
+      } catch (error) {
+        console.error("Logout error:", error);
+        showMessage("Could not log out: " + error.message, "error");
+        logoutBtn.disabled = false;
+      }
+    });
+
+    // Check the current Firebase login session.
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      await loadProfile(user);
+    });
+  </script>
+ <script type="module" src="auth.js"></script>
+</body>
+</html>
